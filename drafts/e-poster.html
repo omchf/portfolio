@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>이가연 — Editor · Colorist</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/common.css">
+<style>
+  :root { --blue: #1f3cff; --cream: #f5f1e8; --yellow: #ffdf4f; --ink: #0d0d12;
+    --m-bg: #f5f1e8; --m-fg: #0d0d12; --m-accent: #1f3cff; --m-backdrop: rgba(31,60,255,.85); --m-radius: 22px; --m-title-weight: 900; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--blue); color: var(--cream); font-family: Pretendard, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(16px, 3vw, 40px); font-weight: 700; }
+  nav .links { display: flex; gap: 8px; }
+  nav .links a { text-decoration: none; padding: 8px 16px; border: 2px solid var(--cream); border-radius: 999px; font-size: 14px; }
+  nav .links a:hover { background: var(--cream); color: var(--blue); }
+
+  .hero { position: relative; padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 40px) clamp(40px, 6vw, 80px); }
+  .hero h1 { margin: 0; font-weight: 900; font-size: clamp(72px, 17vw, 280px); line-height: .82; letter-spacing: -.06em; }
+  .hero h1 .o { -webkit-text-stroke: 3px var(--cream); color: transparent; }
+  .hero .row { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-top: 28px; }
+  .hero .row p { margin: 0; font-size: clamp(16px, 1.6vw, 22px); font-weight: 600; max-width: 520px; line-height: 1.5; word-break: keep-all; }
+  .sticker { display: inline-block; background: var(--yellow); color: var(--ink); padding: 10px 18px; border-radius: 999px; font-weight: 800; transform: rotate(-4deg); font-size: clamp(14px, 1.4vw, 18px); }
+  .hero .float { position: absolute; width: clamp(140px, 18vw, 280px); aspect-ratio: 4/3; object-fit: cover; border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+  .hero .f1 { right: 6vw; top: 4vw; transform: rotate(6deg); }
+  .hero .f2 { right: 22vw; top: 14vw; transform: rotate(-5deg); width: clamp(110px, 13vw, 200px); }
+  @media (max-width: 760px) { .hero .float { display: none; } }
+
+  .marquee { background: var(--yellow); color: var(--ink); overflow: hidden; white-space: nowrap; border-block: 3px solid var(--ink); transform: rotate(-1.5deg); margin: 20px -20px; }
+  .marquee div { display: inline-block; padding: 14px 0; font-weight: 900; font-size: clamp(20px, 2.6vw, 36px); animation: mq 28s linear infinite; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+
+  .works { padding: clamp(56px, 8vw, 110px) clamp(16px, 3vw, 40px); }
+  .works .head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 20px; margin-bottom: 40px; }
+  .works h2 { margin: 0; font-size: clamp(48px, 8vw, 128px); font-weight: 900; letter-spacing: -.05em; line-height: .9; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chips button { border: 2px solid var(--cream); background: none; color: var(--cream); padding: 8px 16px; border-radius: 999px; font: 700 14px Pretendard, sans-serif; cursor: pointer; }
+  .chips button.on, .chips button:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+  .mason { columns: 3 300px; column-gap: 20px; }
+  .tile { break-inside: avoid; margin-bottom: 20px; background: var(--cream); color: var(--ink); border-radius: 20px; overflow: hidden; cursor: pointer; text-decoration: none; display: block; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+  .tile:hover { transform: rotate(var(--r, -1.5deg)) scale(1.02); }
+  .tile.hide { display: none; }
+  .tile img { width: 100%; display: block; }
+  .tile .ph { aspect-ratio: 4/3; background: var(--ink); color: var(--yellow); display: grid; place-items: center; font-weight: 900; font-size: 44px; letter-spacing: -.04em; padding: 20px; text-align: center; }
+  .tile .tx { padding: 18px 20px 22px; }
+  .tile h3 { margin: 0 0 8px; font-size: 30px; font-weight: 900; letter-spacing: -.04em; line-height: 1.05; }
+  .tile .m { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
+  .tile .m span { border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 9px; }
+  .tile .m span.r { background: var(--blue); border-color: var(--blue); color: var(--cream); }
+
+  .about { background: var(--cream); color: var(--ink); border-radius: 36px 36px 0 0; padding: clamp(56px, 8vw, 110px) clamp(16px, 3vw, 40px); display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+  .about h2 { margin: 0; font-size: clamp(40px, 6vw, 88px); font-weight: 900; letter-spacing: -.05em; line-height: .95; }
+  .about p { font-size: 19px; line-height: 1.7; font-weight: 500; margin: 0 0 28px; word-break: keep-all; }
+  .about .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
+  .about .stats div { background: var(--blue); color: var(--cream); border-radius: 18px; padding: 18px; }
+  .about .stats b { display: block; font-size: 40px; font-weight: 900; letter-spacing: -.04em; }
+  .about .stats span { font-size: 13px; font-weight: 600; }
+  .about .mail { display: inline-block; background: var(--ink); color: var(--yellow); padding: 16px 26px; border-radius: 999px; font-weight: 800; text-decoration: none; font-size: 18px; }
+</style>
+</head>
+<body>
+<nav><span>이가연 ●</span><div class="links"><a href="#works">Works</a><a href="#about">About</a></div></nav>
+
+<header class="hero">
+  <h1>CUT<br><span class="o">&amp;</span> COLOR</h1>
+  <div class="row"><p>컷을 자르고 색을 입히는 사람, 이가연입니다. 드라마부터 광고, 뮤직비디오까지 13편의 후반작업을 맡았어요.</p><span class="sticker">Editor · Colorist ✶</span></div>
+  <img class="float f1" id="f1" alt=""><img class="float f2" id="f2" alt="">
+</header>
+
+<div class="marquee"><div id="mq"></div></div>
+
+<section class="works" id="works">
+  <div class="head"><h2>WORKS<sup style="font-size:.3em;vertical-align:top" id="count"></sup></h2><div class="chips" id="chips"></div></div>
+  <div class="mason" id="mason"></div>
+</section>
+
+<section class="about" id="about">
+  <h2>HELLO,<br>I'M GAYEON.</h2>
+  <div>
+    <p>이야기가 가장 잘 들리는 호흡을 찾는 편집, 장면에 맞는 온도를 입히는 D.I를 좋아합니다. 연출부로 현장도 경험하며 후반작업을 더 잘 이해하게 됐어요.</p>
+    <div class="stats" id="stats"></div>
+    <a class="mail" id="mail"></a>
+  </div>
+</section>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+  const e = PF.esc;
+  const withImg = PF.works.filter(w => w.images.length);
+  document.getElementById('f1').src = withImg[0].images[0];
+  document.getElementById('f2').src = withImg[3].images[1] || withImg[3].images[0];
+  const mq = PF.works.map(w => `${w.title} ✶ `).join('');
+  document.getElementById('mq').textContent = (mq + mq);
+
+  document.getElementById('mason').innerHTML = PF.works.map((w, i) => `
+    <a class="tile" href="#" data-open="${w.slug}" data-slug="${w.slug}" style="--r:${i % 2 ? 1.5 : -1.5}deg">
+      ${w.images[0] ? `<img src="${w.images[0]}" loading="lazy" alt="">` : `<div class="ph">${e(w.title)}</div>`}
+      <div class="tx"><h3>${e(w.title)}</h3><div class="m"><span class="r">${e(w.role)}</span><span>${e(w.format)}</span><span>${e(w.production)}</span><span>${e(w.runtime)}</span></div></div>
+    </a>`).join('');
+  const chips = document.getElementById('chips');
+  chips.innerHTML = [...PF.filters, '드라마·영화', '광고·홍보'].map((f, i) => `<button class="${i ? '' : 'on'}">${f}</button>`).join('');
+  function apply(f) { let n = 0; document.querySelectorAll('.tile').forEach(t => { const ok = PF.matches(PF.works.find(w => w.slug === t.dataset.slug), f); t.classList.toggle('hide', !ok); n += ok; }); document.getElementById('count').textContent = n; }
+  chips.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; chips.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); apply(b.textContent); };
+  apply('전체');
+
+  const cnt = t => PF.works.filter(w => PF.roleTags(w).includes(t)).length;
+  document.getElementById('stats').innerHTML = [['편집', cnt('편집')], ['D.I', cnt('D.I')], ['연출부', cnt('연출부')]].map(([k, v]) => `<div><b>${v}</b><span>${k} 참여작</span></div>`).join('');
+  const mail = document.getElementById('mail'); mail.textContent = PF.email + ' →'; mail.href = 'mailto:' + PF.email;
+</script>
+</body>
+</html>
