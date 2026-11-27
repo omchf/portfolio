@@ -5,7 +5,7 @@
   PF.works = W;
   PF.name = '이가연';
   PF.title = 'Editor · Colorist';
-  PF.email = 'your@email.com'; // ← 실제 이메일로 바꿔주세요
+  PF.email = 'dlrkdus229@naver.com';
 
   PF.esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -64,8 +64,8 @@
     const e = PF.esc;
     const rows = [
       ['형식', w.format], ['장르', w.genre], ['담당 역할', w.role], ['프로덕션', w.production],
-      ['러닝타임', w.runtime], ['구분', `${w.category} 작품`], ['', w.context],
-    ].filter((r) => r[1]);
+      ['러닝타임', w.runtime], ...(w.extras || []).map((x) => [x.label, x.value]),
+    ].filter((r) => r && r[1]);
     const medias = w.links.map(PF.media);
     const embeds = medias.filter((m) => m.kind !== 'link');
     const vertical = embeds.length && embeds.every((m) => m.kind === 'instagram');
@@ -84,7 +84,7 @@
         </div>
         <dl class="pf-credits">${rows.map(([k, v]) => `<dt>${e(k)}</dt><dd>${e(v)}</dd>`).join('')}</dl>
       </div>
-      ${w.images.length ? `<div class="pf-stills">${w.images.map((s) => `<img src="${s}" loading="lazy" alt="">`).join('')}</div>` : '<p class="pf-empty">스틸 이미지 준비 중</p>'}
+      ${w.images.length ? `<div class="pf-stills">${w.images.map((s) => `<img src="${s}" loading="lazy" alt="">`).join('')}</div>` : ''}
     `;
     el.classList.add('is-open');
     el.querySelector('.pf-sheet').scrollTop = 0;

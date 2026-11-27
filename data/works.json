@@ -1,8 +1,6 @@
 [
   {
     "title": "포인투토마토",
-    "category": "교내",
-    "context": "2026년도 3학년 2학기 졸업작품제작 / 지도교수 - 김병수 교수님",
     "format": "단편 영화",
     "genre": "서스펜스",
     "role": "종합편집",
@@ -17,13 +15,17 @@
   },
   {
     "title": "기린",
-    "category": "교외",
-    "context": "주최 · 한국전파진흥협회 미디어 아카데미",
     "format": "단편 영화",
     "genre": "블랙코미디",
     "role": "편집",
     "production": "2026.09",
     "runtime": "6m",
+    "extras": [
+      {
+        "label": "주최",
+        "value": "한국전파진흥협회 미디어 아카데미"
+      }
+    ],
     "logline": "퇴근길에 자기 집에 기린이 나타났다는 생방송을 마주한 석현. 집에 들어가고 싶을 뿐인 그는 행정안전관과 소방안전관이 책임을 떠넘기는 사이 현관 밖에서 하루를 보내고, 끝내 직접 대문을 열기로 한다.",
     "links": [
       "https://youtu.be/1XDSQCx_7hU?si=VS09NbvjVgISnDMB"
@@ -33,8 +35,6 @@
   },
   {
     "title": "세상에 혼자가 된 기분",
-    "category": "교외",
-    "context": null,
     "format": "단편 영화",
     "genre": "성장",
     "role": "조연출",
@@ -49,8 +49,6 @@
   },
   {
     "title": "도도는 바로 너!",
-    "category": "교내",
-    "context": "2026년도 3학년 1학기 방송영상전공 제작실습 III / 지도교수 - 김병수 교수님",
     "format": "단편 드라마",
     "genre": "드라마, 성장, 추리",
     "role": "D.I",
@@ -65,8 +63,6 @@
   },
   {
     "title": "AICRON",
-    "category": "교내",
-    "context": "2026년도 3학년 1학기 광고창작전공 졸업작품",
     "format": "광고",
     "genre": "제품 광고",
     "role": "종합편집",
@@ -83,8 +79,6 @@
   },
   {
     "title": "템포",
-    "category": "교내",
-    "context": "2026년도 제작실습I(캡스톤 디자인) 무용전공",
     "format": "홍보영상",
     "genre": null,
     "role": "종합편집 및 D.I",
@@ -100,13 +94,21 @@
   },
   {
     "title": "한호흡",
-    "category": "교내",
-    "context": "2025 전문대학 혁신지원 사업 A-PRO PRISM 제1회 영상 공모전",
     "format": "댄스 필름",
     "genre": null,
     "role": "스크립터",
     "production": "2025.12",
     "runtime": "4m",
+    "extras": [
+      {
+        "label": "주최",
+        "value": "서울예술대학교 X Panasonic"
+      },
+      {
+        "label": "공모전",
+        "value": "2025 전문대학 혁신지원 사업 A-PRO PRISM 제1회 영상 공모전"
+      }
+    ],
     "logline": "퇴근 후, 몸도 마음도 지친 하루. 우연히 들어간 술집. 시끄러운 소음이 신경을 긁습니다. 그런데 그 소음이 리듬이 되고, 한 여인의 춤이 시작됩니다.",
     "links": [
       "https://drive.google.com/drive/folders/19uesAixyMMyiAqh6xyAYIF5bvjrkr4Kt?usp=sharing"
@@ -116,8 +118,6 @@
   },
   {
     "title": "내 택배",
-    "category": "교내",
-    "context": "2025년도 2학년 2학기 방송영상전공 제작실습 II / 지도교수 - 윤권수 교수님",
     "format": "단편 드라마",
     "genre": "드라마, 가족, 성장",
     "role": "조연출, FD, D.I",
@@ -132,13 +132,17 @@
   },
   {
     "title": "우리은행",
-    "category": "교외",
-    "context": "2025 우리 미디콘",
     "format": "광고",
     "genre": null,
     "role": "D.I",
     "production": "2025.09",
     "runtime": "2m",
+    "extras": [
+      {
+        "label": "공모전",
+        "value": "2025 우리 미디콘"
+      }
+    ],
     "logline": null,
     "links": [
       "https://drive.google.com/file/d/14IXyxSo6xJ6YMsJ9N22fGQm9NtKsxq27/view?usp=sharing"
@@ -148,13 +152,17 @@
   },
   {
     "title": "레플리카",
-    "category": "교내",
-    "context": "젊은 창작 콘텐츠 제작 선정작 이머시브 연극",
     "format": "홍보영상",
     "genre": null,
     "role": "종합편집 및 D.I",
     "production": "2025.07",
     "runtime": "1m",
+    "extras": [
+      {
+        "label": "선정",
+        "value": "젊은 창작 콘텐츠 제작 선정작 · 이머시브 연극"
+      }
+    ],
     "logline": null,
     "links": [
       "https://www.instagram.com/reel/DMFJSsgTTqZ/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
@@ -165,8 +173,6 @@
   },
   {
     "title": "난청",
-    "category": "교내",
-    "context": "2025년도 2학년 1학기 방송영상전공 제작실습 I / 지도교수 - 서양범 교수님",
     "format": "드라마",
     "genre": "드라마, 서스펜스, 스릴러",
     "role": "편집 D.I",
@@ -181,8 +187,6 @@
   },
   {
     "title": "HTML",
-    "category": "교내",
-    "context": "2025년도 K-Music 앙상블 III 한국음악전공  / 지도교수 - 김은하 교수님",
     "format": "홍보영상",
     "genre": null,
     "role": "D.I",
@@ -197,8 +201,6 @@
   },
   {
     "title": "등대",
-    "category": "교내",
-    "context": "2025년도 2학년 1학기 방송영상전공 제작실습 I / 지도교수 - 서양범 교수님",
     "format": "뮤직비디오",
     "genre": "드라마타이즈, 성장",
     "role": "종합편집 D.I",
