@@ -1,0 +1,34 @@
+/* 상세 모달 공통 스타일. 각 시안은 --m-* 변수로 색과 글꼴을 바꿉니다. */
+.pf-modal { position: fixed; inset: 0; z-index: 1000; display: none; }
+.pf-modal.is-open { display: block; }
+.pf-backdrop { position: absolute; inset: 0; background: var(--m-backdrop, rgba(0,0,0,.7)); backdrop-filter: blur(6px); }
+.pf-sheet {
+  position: absolute; inset: 4vh 4vw; overflow: auto; overscroll-behavior: contain;
+  background: var(--m-bg, #111); color: var(--m-fg, #eee); font-family: var(--m-font, inherit);
+  border-radius: var(--m-radius, 0); padding: clamp(24px, 5vw, 64px);
+  animation: pf-in .35s cubic-bezier(.2,.7,.2,1);
+}
+@keyframes pf-in { from { opacity: 0; transform: translateY(24px); } }
+.pf-close { position: sticky; top: 0; float: right; margin: -8px -8px 0 0; width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: var(--m-fg, #eee); color: var(--m-bg, #111); font-size: 16px; cursor: pointer; z-index: 2; }
+.pf-kicker { margin: 0 0 8px; font-size: 13px; letter-spacing: .08em; opacity: .6; }
+.pf-title { margin: 0; font-family: var(--m-title-font, inherit); font-size: clamp(36px, 6vw, 80px); line-height: 1.05; font-weight: var(--m-title-weight, 700); letter-spacing: -.02em; }
+.pf-role { margin: 12px 0 36px; color: var(--m-accent, #e8c26a); font-size: 16px; }
+.pf-videos { display: grid; gap: 16px; margin-bottom: 40px; }
+.pf-videos.is-vertical { grid-template-columns: repeat(auto-fit, minmax(240px, 320px)); }
+.pf-video { background: #000; width: 100%; }
+.pf-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.pf-hero { width: 100%; display: block; margin-bottom: 40px; }
+.pf-cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; margin-bottom: 48px; }
+@media (max-width: 760px) { .pf-cols { grid-template-columns: 1fr; gap: 24px; } }
+.pf-cols h3 { margin: 0 0 10px; font-size: 12px; letter-spacing: .14em; opacity: .55; font-weight: 500; }
+.pf-logline { margin: 0 0 24px; font-size: 18px; line-height: 1.75; word-break: keep-all; }
+.pf-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-links a { padding: 9px 16px; border: 1px solid currentColor; border-radius: 999px; color: inherit; text-decoration: none; font-size: 14px; }
+.pf-links a:hover { background: var(--m-fg, #eee); color: var(--m-bg, #111); }
+.pf-credits { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; margin: 0; font-size: 14px; line-height: 1.5; }
+.pf-credits dt { opacity: .5; }
+.pf-credits dd { margin: 0; word-break: keep-all; }
+.pf-stills { columns: 2 320px; column-gap: 12px; }
+.pf-stills img { width: 100%; display: block; margin-bottom: 12px; break-inside: avoid; }
+.pf-empty { opacity: .5; }
