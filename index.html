@@ -184,7 +184,7 @@
       <div class="cell foot"><span>DATE ${e(w.production)}</span><span>EDIT · 이가연</span></div>
     </div></div>`;
   const tags = w => `<span class="r">${e(w.role)}</span><span>${e(w.format)}</span><span>${e(w.production)}</span><span>${e(w.runtime)}</span>`;
-  let view = 'one';
+  let view = 'grid'; // 첫 화면은 모아보기
 
   // 인트로 목차
   document.getElementById('toc').innerHTML = CHAPTERS.map(ch => `

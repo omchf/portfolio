@@ -3,7 +3,7 @@
 사용법 (저장소 폴더에서):
     python3 scripts/build_data.py
 
-- 작품 정보 수정: data/works.json 을 고친 뒤 실행
+- 작품 정보 수정: data/works.json 을 고친 뒤 실행 (사이트 표시 순서도 works.json 순서를 따름)
 - 스틸 추가: assets/stills/<slug>/ 에 jpg를 넣고 실행 (파일 이름 순으로 정렬, 첫 장이 대표 이미지)
 """
 import json
@@ -18,7 +18,7 @@ for w in works:
     files = sorted(f for f in os.listdir(folder) if f.lower().endswith(EXTS)) if os.path.isdir(folder) else []
     w['images'] = [f"assets/stills/{w['slug']}/{f}" for f in files]
 
-works.sort(key=lambda w: w['production'], reverse=True)
+# 표시 순서 = data/works.json에 적힌 순서 (순서를 바꾸려면 works.json에서 항목 위치를 옮긴다)
 with open(os.path.join(ROOT, 'js/data.js'), 'w', encoding='utf-8') as f:
     f.write('// scripts/build_data.py가 자동 생성합니다. 직접 고치지 말고 data/works.json을 수정하세요.\n')
     f.write('window.WORKS = ' + json.dumps(works, ensure_ascii=False, indent=2) + ';\n')

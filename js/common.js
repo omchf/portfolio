@@ -76,7 +76,7 @@
         <p class="pf-role">${e(w.role)}</p>
       </header>
       ${embeds.length ? `<div class="pf-videos ${vertical ? 'is-vertical' : ''}">${embeds
-        .map((m) => `<div class="pf-video" style="aspect-ratio:${m.ratio}"><iframe src="${m.src}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${e(w.title)}"></iframe></div>`)
+        .map((m) => `<div class="pf-video ${m.kind === 'instagram' ? 'is-ig' : ''}" style="${m.kind === 'instagram' ? '' : `aspect-ratio:${m.ratio}`}"><iframe src="${m.src}" ${m.kind === 'instagram' ? 'scrolling="no"' : ''} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${e(w.title)}"></iframe></div>`)
         .join('')}</div>` : (w.images[0] ? `<img class="pf-hero" src="${w.images[0]}" alt="">` : '')}
       <div class="pf-cols">
         <div>${w.logline ? `<h3>로그라인</h3><p class="pf-logline">${e(w.logline)}</p>` : ''}
@@ -96,6 +96,16 @@
     modal.querySelector('.pf-body').innerHTML = '';
     document.documentElement.style.overflow = '';
   };
+  // Instagram 임베드는 실제 콘텐츠 높이를 postMessage(MEASURE)로 알려줌 → iframe 높이를 그대로 맞춤
+  window.addEventListener('message', (ev) => {
+    if (!/^https:\/\/(www\.)?instagram\.com$/.test(ev.origin)) return;
+    let d; try { d = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data; } catch (err) { return; }
+    if (!d || d.type !== 'MEASURE' || !d.details || !d.details.height) return;
+    document.querySelectorAll('.pf-video.is-ig iframe').forEach((f) => {
+      if (f.contentWindow === ev.source) { f.style.height = Math.ceil(d.details.height) + 'px'; f.parentNode.classList.add('is-sized'); }
+    });
+  });
+
   // data-open="slug" 클릭 시 상세 열기
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-open]');

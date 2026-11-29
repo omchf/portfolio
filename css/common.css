@@ -15,7 +15,10 @@
 .pf-title { margin: 0; font-family: var(--m-title-font, inherit); font-size: clamp(36px, 6vw, 80px); line-height: 1.05; font-weight: var(--m-title-weight, 700); letter-spacing: -.02em; }
 .pf-role { margin: 12px 0 36px; color: var(--m-accent, #e8c26a); font-size: 16px; }
 .pf-videos { display: grid; gap: 16px; margin-bottom: 40px; }
-.pf-videos.is-vertical { grid-template-columns: repeat(auto-fit, minmax(240px, 320px)); }
+.pf-videos.is-vertical { grid-template-columns: repeat(auto-fit, minmax(300px, 360px)); align-items: start; }
+/* Instagram: 고정 비율 대신 임베드가 알려주는 실제 높이에 맞춤 (common.js) */
+.pf-video.is-ig { background: transparent; border-radius: 6px; overflow: hidden; }
+.pf-video.is-ig iframe { height: 560px; background: #fff; overflow: hidden; transition: height .25s ease; }
 .pf-video { background: #000; width: 100%; }
 .pf-video iframe { width: 100%; height: 100%; border: 0; display: block; }
 .pf-hero { width: 100%; display: block; margin-bottom: 40px; }

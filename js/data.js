@@ -1,7 +1,7 @@
 // scripts/build_data.py가 자동 생성합니다. 직접 고치지 말고 data/works.json을 수정하세요.
 window.WORKS = [
   {
-    "title": "포인투토마토",
+    "title": "POINTE TO TOMATO",
     "format": "단편 영화",
     "genre": "서스펜스",
     "role": "종합편집",
@@ -9,11 +9,22 @@ window.WORKS = [
     "runtime": "25m",
     "logline": "임신으로 볼쇼이 발레단 입단을 포기한 인주는 열일곱 딸 소유가 볼쇼이 발레학교에 합격하자 함께 러시아로 갈 준비를 한다. 그러나 소유가 혼자 떠나겠다고 하자, 누구보다 딸의 꿈을 응원해 온 인주는 소유 몰래 유학을 막으려 한다.",
     "links": [
-      "https://naver.me/5XcCAj3U"
+      "https://naver.me/F1aOpEPY"
     ],
     "slug": "point-to-tomato",
     "year": "2026",
-    "images": []
+    "images": [
+      "assets/stills/point-to-tomato/01.jpg",
+      "assets/stills/point-to-tomato/02.jpg",
+      "assets/stills/point-to-tomato/03.jpg",
+      "assets/stills/point-to-tomato/04.jpg",
+      "assets/stills/point-to-tomato/05.jpg",
+      "assets/stills/point-to-tomato/06.jpg",
+      "assets/stills/point-to-tomato/07.jpg",
+      "assets/stills/point-to-tomato/08.jpg",
+      "assets/stills/point-to-tomato/09.jpg",
+      "assets/stills/point-to-tomato/10.jpg"
+    ]
   },
   {
     "title": "기린",
@@ -103,10 +114,13 @@ window.WORKS = [
     ],
     "slug": "aicron",
     "year": "2026",
-    "images": []
+    "images": [
+      "assets/stills/aicron/01.jpg",
+      "assets/stills/aicron/02.jpg"
+    ]
   },
   {
-    "title": "템포",
+    "title": "TEMPO",
     "format": "홍보영상",
     "genre": null,
     "role": "종합편집 및 D.I",
@@ -131,6 +145,27 @@ window.WORKS = [
       "assets/stills/tempo/09.jpg",
       "assets/stills/tempo/10.jpg",
       "assets/stills/tempo/11.jpg"
+    ]
+  },
+  {
+    "title": "등대",
+    "format": "뮤직비디오",
+    "genre": "드라마타이즈, 성장",
+    "role": "종합편집 D.I",
+    "production": "2025.03",
+    "runtime": "3m",
+    "logline": "매일같이 날아드는 불합격 문자에 자신마저 실패작이라 여기던 취준생은, 남에게 합격하기 위해 애쓰는 동안 정작 자신에게는 한 번도 괜찮다고 말해준 적 없음을 깨닫고 처음으로 자기 편에 서기로 한다.",
+    "links": [
+      "https://drive.google.com/file/d/1Gl1qc_UBlW05wt3cC2jvBny6zsBUywUo/view?usp=sharing"
+    ],
+    "slug": "lighthouse",
+    "year": "2025",
+    "images": [
+      "assets/stills/lighthouse/01.jpg",
+      "assets/stills/lighthouse/02.jpg",
+      "assets/stills/lighthouse/03.jpg",
+      "assets/stills/lighthouse/04.jpg",
+      "assets/stills/lighthouse/05.jpg"
     ]
   },
   {
@@ -209,7 +244,7 @@ window.WORKS = [
     ]
   },
   {
-    "title": "레플리카",
+    "title": "REPLICA",
     "format": "홍보영상",
     "genre": null,
     "role": "종합편집 및 D.I",
@@ -288,27 +323,6 @@ window.WORKS = [
       "assets/stills/html/03.jpg",
       "assets/stills/html/04.jpg",
       "assets/stills/html/05.jpg"
-    ]
-  },
-  {
-    "title": "등대",
-    "format": "뮤직비디오",
-    "genre": "드라마타이즈, 성장",
-    "role": "종합편집 D.I",
-    "production": "2025.03",
-    "runtime": "3m",
-    "logline": "매일같이 날아드는 불합격 문자에 자신마저 실패작이라 여기던 취준생은, 남에게 합격하기 위해 애쓰는 동안 정작 자신에게는 한 번도 괜찮다고 말해준 적 없음을 깨닫고 처음으로 자기 편에 서기로 한다.",
-    "links": [
-      "https://drive.google.com/file/d/1Gl1qc_UBlW05wt3cC2jvBny6zsBUywUo/view?usp=sharing"
-    ],
-    "slug": "lighthouse",
-    "year": "2025",
-    "images": [
-      "assets/stills/lighthouse/01.jpg",
-      "assets/stills/lighthouse/02.jpg",
-      "assets/stills/lighthouse/03.jpg",
-      "assets/stills/lighthouse/04.jpg",
-      "assets/stills/lighthouse/05.jpg"
     ]
   }
 ];
