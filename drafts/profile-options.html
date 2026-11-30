@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>프로필 섹션 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 프로필 섹션 대안 3개. 사진은 assets/profile.jpg 가 있으면 자동 표시 */
+  :root { --ink: #1c1a17; --cream: #f3eee5; --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    --c1: #ff6b4a; --c2: #ffd23f; --c3: #3ddc97; --c4: #2f5bff; --c5: #ff8fc7; --c6: #8ec5ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Pretendard, sans-serif; -webkit-font-smoothing: antialiased; background: #ddd8ce; color: var(--ink); }
+  a { color: inherit; }
+  .label { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px clamp(16px, 4vw, 56px); background: var(--ink); color: var(--cream); font-size: 14px; }
+  .label b { font-size: 16px; } .label span { opacity: .7; }
+  .opt { min-height: 100vh; padding: 90px clamp(16px, 4vw, 56px); display: flex; align-items: center; }
+  .opt > * { width: 100%; }
+
+  /* 사진 공통: 모든 시안 여권사진 규격 3.5 × 4.5cm */
+  .ph { position: relative; overflow: hidden; background: repeating-linear-gradient(-45deg, #1c1a17 0 12px, #26231f 12px 24px); }
+  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+  .ph i { position: absolute; inset: 0; display: grid; place-items: center; font: 700 11px var(--mono); letter-spacing: .14em; color: rgba(243,238,229,.7); font-style: normal; }
+
+  /* ---------- A. 엔딩 크레딧 ---------- */
+  .a { background: var(--ink); color: var(--cream); text-align: center; }
+  .a .wrap { max-width: 760px; margin: 0 auto; }
+  .a .ph { width: 3.5cm; aspect-ratio: 35 / 45; border-radius: 4px; margin: 0 auto 26px; box-shadow: 0 0 0 4px var(--ink), 0 0 0 7px var(--c2); }
+  .a .eb { font: 700 12px var(--mono); letter-spacing: .3em; opacity: .55; }
+  .a h2 { margin: 14px 0 4px; font-size: clamp(56px, 8vw, 110px); font-weight: 900; letter-spacing: -.05em; line-height: 1; }
+  .a .en { font-size: 22px; font-weight: 700; opacity: .8; }
+  .a .role { margin: 18px 0 44px; font-size: 15px; font-weight: 800; color: var(--c2); letter-spacing: .04em; }
+  .credits { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; row-gap: 12px; text-align: left; }
+  .credits dt { text-align: right; font: 700 12px var(--mono); letter-spacing: .14em; opacity: .55; padding-top: 4px; }
+  .credits dd { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.5; }
+  .credits .gap { grid-column: 1 / -1; height: 18px; }
+  .credits dd small { display: block; font-size: 13px; opacity: .6; font-weight: 600; }
+
+  /* ---------- B. 스태프 패스 (슬레이트) ---------- */
+  .b { background: var(--cream); justify-content: center; }
+  .pass { max-width: 980px; margin: 0 auto; background: var(--ink); color: var(--cream); border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.25); transform: rotate(-1deg); }
+  .pass .clap { height: 46px; background: repeating-linear-gradient(-55deg, var(--c1) 0 30px, var(--c2) 30px 60px, var(--c3) 60px 90px, var(--c4) 90px 120px, var(--c5) 120px 150px); }
+  .pass .body { display: grid; grid-template-columns: auto 1fr; }
+  @media (max-width: 760px) { .pass .body { grid-template-columns: 1fr; } .pass .ph { margin: 20px 18px 4px; } }
+  .pass .ph { width: 3.5cm; aspect-ratio: 35 / 45; margin: 24px; border-radius: 4px; }
+  .pass .cells { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 2px solid rgba(243,238,229,.15); }
+  @media (max-width: 760px) { .pass .cells { grid-template-columns: 1fr 1fr; border-left: 0; } }
+  .pass .cell { padding: 14px 18px; border-bottom: 2px solid rgba(243,238,229,.15); border-right: 2px solid rgba(243,238,229,.15); min-width: 0; }
+  .pass .cell:nth-child(3n) { border-right: 0; }
+  .pass .cell small { display: block; font: 700 10px var(--mono); letter-spacing: .16em; opacity: .5; margin-bottom: 6px; }
+  .pass .cell b { font-size: 16px; font-weight: 800; line-height: 1.5; display: block; }
+  .pass .cell b em { font-style: normal; color: var(--c2); }
+  .pass .name { grid-column: 1 / -1; }
+  .pass .name b { font-size: clamp(44px, 6vw, 80px); font-weight: 900; letter-spacing: -.05em; line-height: 1; }
+  .pass .name span { font-size: 20px; font-weight: 700; opacity: .7; margin-left: 12px; }
+  .pass .span2 { grid-column: span 2; }
+  .pass .span3 { grid-column: 1 / -1; border-right: 0; }
+  @media (max-width: 760px) { .pass .span2, .pass .span3 { grid-column: 1 / -1; } .pass .cell:nth-child(3n) { border-right: 2px solid rgba(243,238,229,.15); } }
+  .pass .foot { display: flex; justify-content: space-between; padding: 12px 18px; font: 700 11px var(--mono); letter-spacing: .14em; opacity: .7; }
+  .pass .foot span:last-child::before { content: '● '; color: #ff4f3a; }
+
+  /* ---------- C. 커리어 타임라인 ---------- */
+  .c { background: #fff7e8; }
+  .c .top { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 56px; }
+  .c .ph { width: 3.5cm; aspect-ratio: 35 / 45; border-radius: 4px; transform: rotate(-3deg); box-shadow: 8px 8px 0 var(--c1); }
+  .c h2 { margin: 0; font-size: clamp(52px, 7vw, 100px); font-weight: 900; letter-spacing: -.05em; line-height: .95; }
+  .c h2 span { display: block; font-size: .3em; letter-spacing: -.01em; font-weight: 700; margin-top: 8px; }
+  .c .contact { margin-left: auto; display: flex; flex-direction: column; gap: 6px; font-weight: 800; font-size: 16px; text-align: right; }
+  .c .contact small { font: 700 11px var(--mono); letter-spacing: .12em; opacity: .5; margin-right: 8px; }
+  @media (max-width: 760px) { .c .contact { margin-left: 0; text-align: left; } }
+  .line { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .line { grid-template-columns: 1fr 1fr; } }
+  .line::before { content: ''; position: absolute; left: 0; right: 0; top: 30px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--c4), var(--c3), var(--c2), var(--c1)); }
+  @media (max-width: 860px) { .line::before { display: none; } }
+  .yr { position: relative; }
+  .yr .y { display: inline-block; background: var(--ink); color: var(--cream); font: 800 15px var(--mono); padding: 6px 12px; border-radius: 999px; position: relative; z-index: 1; margin-top: 15px; }
+  .yr ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; }
+  .yr li { background: var(--bg); border-radius: 14px; padding: 12px 14px; font-size: 14px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+  .yr li small { display: block; font: 700 10px var(--mono); letter-spacing: .12em; opacity: .6; margin-bottom: 4px; }
+  .yr li.work { background: #fff; border: 2px solid var(--ink); }
+
+  .pp { width: 3.5cm; aspect-ratio: 35 / 45; flex-shrink: 0; }
+
+  /* ---------- D. 이력서 ---------- */
+  .d { background: #fff; }
+  .resume { max-width: 980px; margin: 0 auto; }
+  .resume h2 { margin: 0 0 18px; font-size: 14px; font-weight: 900; letter-spacing: .5em; text-align: center; }
+  .resume .head { display: grid; grid-template-columns: auto 1fr; border: 2px solid var(--ink); }
+  .resume .head .ph { border-right: 2px solid var(--ink); margin: 0; }
+  .resume table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .resume th, .resume td { border-bottom: 1px solid #cfc9bd; padding: 11px 14px; text-align: left; vertical-align: top; }
+  .resume tr:last-child th, .resume tr:last-child td { border-bottom: 0; }
+  .resume th { width: 110px; background: #f5f1e8; font-size: 12px; font-weight: 900; letter-spacing: .06em; border-right: 1px solid #cfc9bd; }
+  .resume td b { font-size: 26px; font-weight: 900; letter-spacing: -.03em; }
+  .resume .sec { margin-top: 22px; border: 2px solid var(--ink); }
+  .resume .sec h3 { margin: 0; padding: 9px 14px; background: var(--ink); color: var(--cream); font-size: 13px; letter-spacing: .1em; }
+  .resume .sec td:first-child { width: 120px; font: 700 13px var(--mono); }
+  .resume .sec td:last-child { font-weight: 600; }
+  .resume .stamp { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; background: var(--c2); vertical-align: 2px; }
+  @media (max-width: 700px) { .resume .head { grid-template-columns: 1fr; } .resume .head .ph { border-right: 0; border-bottom: 2px solid var(--ink); margin: 14px auto; } .resume th { width: 76px; } }
+
+  /* ---------- E. 포트폴리오 패스포트 ---------- */
+  .e { background: #2b3a67; justify-content: center; }
+  .passport { max-width: 900px; margin: 0 auto; background: linear-gradient(160deg, #f6f1e4, #ece4d1); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.35); position: relative; }
+  .passport::before { content: ''; position: absolute; inset: 0; opacity: .5; pointer-events: none;
+    background: repeating-radial-gradient(circle at 80% 30%, rgba(47,91,255,.06) 0 2px, transparent 2px 9px); }
+  .passport .bar { display: flex; justify-content: space-between; padding: 14px 24px; background: #2b3a67; color: #f6f1e4; font: 800 12px var(--mono); letter-spacing: .2em; }
+  .passport .inner { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 26px; padding: 26px 28px 18px; }
+  @media (max-width: 700px) { .passport .inner { grid-template-columns: 1fr; } .passport .f { grid-template-columns: 1fr; } .passport .f b { overflow-wrap: anywhere; } }
+  .passport .ph { border-radius: 2px; filter: grayscale(.2); }
+  .passport .f { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+  .passport .f div { min-width: 0; }
+  .passport .f small { display: block; font: 700 10px var(--mono); letter-spacing: .1em; color: #6a6253; }
+  .passport .f b { font-size: 17px; font-weight: 800; }
+  .passport .f .w { grid-column: 1 / -1; }
+  .passport .f .big b { font-size: 34px; font-weight: 900; letter-spacing: -.03em; }
+  .passport .visa { position: absolute; right: 26px; top: 20px; width: 120px; height: 120px; border: 3px solid #e2412b; border-radius: 50%; color: #e2412b; display: grid; place-items: center; text-align: center; font: 900 12px var(--mono); letter-spacing: .08em; transform: rotate(14deg); opacity: .75; }
+  @media (max-width: 700px) { .passport .visa { top: 60px; width: 90px; height: 90px; font-size: 9px; } }
+  .passport .mrz { position: relative; padding: 12px 28px 18px; font: 700 clamp(11px, 1.7vw, 17px) var(--mono); letter-spacing: .14em; color: #3a3428; border-top: 1px dashed #b9ae95; word-break: break-all; line-height: 1.6; }
+
+  /* ---------- F. 클립 인스펙터 ---------- */
+  .f-ui { background: #141416; color: #e4e4e7; }
+  .insp { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; border: 1px solid #2e2e33; border-radius: 12px; overflow: hidden; background: #1c1c1f; }
+  @media (max-width: 760px) { .insp { grid-template-columns: 1fr; } }
+  .insp .left { padding: 22px; border-right: 1px solid #2e2e33; background: #0c0c0d; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .insp .left .ph { box-shadow: 0 0 0 1px #333; }
+  .insp .left .tc { font: 700 12px var(--mono); color: #ff7a3d; }
+  .insp .right { min-width: 0; }
+  .insp .tabs { display: flex; gap: 2px; padding: 8px 10px 0; background: #18181b; border-bottom: 1px solid #2e2e33; }
+  .insp .tabs span { padding: 8px 14px; font: 700 12px var(--mono); color: #8b8b93; border-radius: 6px 6px 0 0; }
+  .insp .tabs span.on { background: #1c1c1f; color: #e4e4e7; }
+  .insp h2 { margin: 18px 20px 2px; font-size: clamp(36px, 5vw, 60px); font-weight: 900; letter-spacing: -.04em; }
+  .insp .sub { margin: 0 20px 14px; color: #8b8b93; font-weight: 700; }
+  .insp .grp { padding: 4px 20px 14px; }
+  .insp .grp h3 { margin: 10px 0 6px; font: 700 11px var(--mono); letter-spacing: .14em; color: #8b8b93; display: flex; gap: 8px; align-items: center; }
+  .insp .grp h3::before { content: '▾'; color: #ff7a3d; }
+  .insp .row { display: grid; grid-template-columns: 120px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid #26262b; font-size: 14px; }
+  .insp .row span { font: 12px var(--mono); color: #8b8b93; padding-top: 1px; }
+  .insp .row b { font-weight: 700; }
+  .insp .row b i { font-style: normal; font: 12px var(--mono); color: #ff7a3d; margin-right: 8px; }
+  .insp a { color: #8ec5ff; }
+
+  /* ---------- G. 필름 스트립 ---------- */
+  .g { background: #f3eee5; }
+  .strip { background: #111; border-radius: 10px; padding: 26px 0; position: relative; overflow-x: auto; scrollbar-width: thin; }
+  .strip::before, .strip::after { content: ''; position: absolute; left: 0; right: 0; height: 12px; background: repeating-linear-gradient(90deg, transparent 0 14px, #f3eee5 14px 30px, transparent 30px 44px); opacity: .85; }
+  .strip::before { top: 7px; } .strip::after { bottom: 7px; }
+  .frames { display: flex; gap: 10px; padding: 0 16px; width: max-content; }
+  .frm { width: 250px; height: 200px; background: var(--bg); border-radius: 4px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; color: var(--fg, var(--ink)); flex-shrink: 0; }
+  .frm small { font: 700 10px var(--mono); letter-spacing: .14em; opacity: .7; }
+  .frm b { font-size: 18px; font-weight: 800; line-height: 1.4; word-break: keep-all; }
+  .frm b span { display: block; font: 700 12px var(--mono); opacity: .75; margin-top: 4px; }
+  .frm.me { width: auto; flex-direction: row; gap: 16px; align-items: center; }
+  .frm.me .ph { height: 100%; width: auto; }
+  .frm.me h2 { margin: 0; font-size: 44px; font-weight: 900; letter-spacing: -.05em; line-height: 1; }
+  .frm.me h2 span { display: block; font-size: 15px; letter-spacing: 0; margin-top: 6px; font-weight: 700; }
+  .g .hint { margin-top: 12px; font: 700 12px var(--mono); opacity: .5; }
+
+  /* ---------- H. 매거진 커버 ---------- */
+  .h { background: #ffd23f; }
+  .mag { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: start; }
+  @media (max-width: 760px) { .mag { grid-template-columns: 1fr; } }
+  .mag .mast { font-size: clamp(64px, 13vw, 180px); font-weight: 900; letter-spacing: -.07em; line-height: .8; color: var(--ink); }
+  .mag .mast span { color: #ff4f3a; }
+  .mag .issue { display: flex; gap: 18px; font: 800 12px var(--mono); letter-spacing: .14em; margin: 14px 0 28px; border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); padding: 8px 0; }
+  .mag .lines { display: grid; gap: 16px; }
+  .mag .ln { border-left: 6px solid var(--lc); padding-left: 14px; }
+  .mag .ln small { display: block; font: 800 11px var(--mono); letter-spacing: .14em; opacity: .65; }
+  .mag .ln b { font-size: clamp(20px, 2.4vw, 30px); font-weight: 900; letter-spacing: -.03em; line-height: 1.2; }
+  .mag .side { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .mag .side .ph { box-shadow: 10px 10px 0 var(--ink); transform: rotate(2deg); }
+  .mag .side .cap { font-weight: 800; text-align: center; font-size: 14px; }
+  .mag .side .cap b { display: block; font-size: 28px; font-weight: 900; letter-spacing: -.03em; }
+  .mag .bar { display: flex; gap: 2px; height: 46px; align-items: stretch; margin-top: 10px; }
+  .mag .bar i { background: var(--ink); }
+  .mag .contact { font-weight: 800; font-size: 15px; text-align: center; line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<div class="label"><b>A. 엔딩 크레딧</b><span>영화 크레딧처럼 가운데 정렬. 사진은 작은 원형.</span></div>
+<section class="opt a"><div class="wrap">
+  <div class="ph"><img src="assets/profile.jpg" alt="" onerror="this.remove()"><i>PHOTO</i></div>
+  <div class="eb">POST-PRODUCTION EDITOR</div>
+  <h2>이가연</h2><div class="en">Lee Gayeon</div>
+  <div class="role">종합편집 · 편집 · D.I</div>
+  <dl class="credits">
+    <dt>BIRTH</dt><dd>2005.12.29</dd>
+    <dt>PHONE</dt><dd><a href="tel:010-8477-6211">010-8477-6211</a></dd>
+    <dt>EMAIL</dt><dd><a href="mailto:dlrkdus229@naver.com">dlrkdus229@naver.com</a></dd>
+    <div class="gap"></div>
+    <dt>EDUCATION</dt><dd>서울예술대학교 <small>2027 졸업</small>풍문고등학교 <small>2024 졸업</small></dd>
+    <dt>COURSES</dt><dd>미디어 아카데미 AI(AICRON) 교육 과정 <small>2026.12 이수</small>SCHOOL OF COLOR ICA DaVinci Resolve 201 <small>2024.08</small></dd>
+    <dt>LICENSE</dt><dd>운전면허 2종 <small>2024.05 취득</small></dd>
+  </dl>
+</div></section>
+
+<div class="label"><b>B. 스태프 패스</b><span>촬영 슬레이트 모양 신분증 카드. 사진은 카드 왼쪽에 작게.</span></div>
+<section class="opt b"><div class="pass">
+  <div class="clap"></div>
+  <div class="body">
+    <div class="ph"><img src="assets/profile.jpg" alt="" onerror="this.remove()"><i>PHOTO</i></div>
+    <div class="cells">
+      <div class="cell name"><small>NAME</small><b>이가연 <span>Lee Gayeon</span></b></div>
+      <div class="cell"><small>ROLE</small><b>종합편집<br><em>Post-Production</em></b></div>
+      <div class="cell"><small>BIRTH</small><b>2005.12.29</b></div>
+      <div class="cell"><small>LICENSE</small><b>운전면허 2종<br><em>2024.05</em></b></div>
+      <div class="cell"><small>PHONE</small><b><a href="tel:010-8477-6211">010-8477-6211</a></b></div>
+      <div class="cell span2"><small>EMAIL</small><b><a href="mailto:dlrkdus229@naver.com">dlrkdus229@naver.com</a></b></div>
+      <div class="cell span3"><small>EDUCATION</small><b>2027 서울예술대학교 졸업 · 2024 풍문고등학교 졸업</b></div>
+      <div class="cell span3"><small>COURSES</small><b>2026.12 미디어 아카데미 AI(AICRON) 교육 과정 이수<br>2024.08 SCHOOL OF COLOR ICA DaVinci Resolve 201</b></div>
+    </div>
+  </div>
+  <div class="foot"><span>STAFF · POST-PRODUCTION</span><span>ALL ACCESS</span></div>
+</div></section>
+
+<div class="label"><b>C. 커리어 타임라인</b><span>학력·수료·작품을 연도별로. 사진은 이름 옆 작은 카드.</span></div>
+<section class="opt c"><div>
+  <div class="top">
+    <div class="ph"><img src="assets/profile.jpg" alt="" onerror="this.remove()"><i>PHOTO</i></div>
+    <h2>이가연<span>Lee Gayeon · 종합편집 Post-Production Editor</span></h2>
+    <div class="contact">
+      <div><small>BIRTH</small>2005.12.29</div>
+      <div><small>PHONE</small><a href="tel:010-8477-6211">010-8477-6211</a></div>
+      <div><small>EMAIL</small><a href="mailto:dlrkdus229@naver.com">dlrkdus229@naver.com</a></div>
+      <div><small>LICENSE</small>운전면허 2종 · 2024.05</div>
+    </div>
+  </div>
+  <div class="line" id="line"></div>
+</div></section>
+
+
+<div class="label"><b>D. 이력서</b><span>한국식 이력서 표 형식. 증명사진 칸이 가장 자연스럽게 들어가요.</span></div>
+<section class="opt d"><div class="resume">
+  <h2>이 력 서</h2>
+  <div class="head">
+    <div class="ph pp"><img src="assets/profile.jpg" alt="" onerror="this.remove()"><i>PHOTO</i></div>
+    <table>
+      <tr><th>성명</th><td><b>이가연</b> &nbsp;Lee Gayeon</td></tr>
+      <tr><th>분야</th><td>종합편집 · 편집 · D.I (Post-Production Editor)</td></tr>
+      <tr><th>생년월일</th><td>2005.12.29</td></tr>
+      <tr><th>연락처</th><td><a href="tel:010-8477-6211">010-8477-6211</a></td></tr>
+      <tr><th>이메일</th><td><a href="mailto:dlrkdus229@naver.com">dlrkdus229@naver.com</a></td></tr>
+    </table>
+  </div>
+  <div class="sec"><h3>학력</h3><table>
+    <tr><td>2027</td><td>서울예술대학교 졸업</td></tr>
+    <tr><td>2024</td><td>풍문고등학교 졸업</td></tr>
+  </table></div>
+  <div class="sec"><h3>수료 · 자격</h3><table>
+    <tr><td>2026.12</td><td>미디어 아카데미 AI(AICRON) 교육 과정 이수</td></tr>
+    <tr><td>2024.08</td><td>SCHOOL OF COLOR ICA DaVinci Resolve 201 <span class="stamp">COLOR</span></td></tr>
+    <tr><td>2024.05</td><td>운전면허 2종</td></tr>
+  </table></div>
+</div></section>
+
+<div class="label"><b>E. 포트폴리오 패스포트</b><span>여권 정보면 모양. 여권사진 규격과 가장 잘 어울리는 컨셉이에요.</span></div>
+<section class="opt e"><div class="passport">
+  <div class="bar"><span>PORTFOLIO PASS</span><span>POST-PRODUCTION</span></div>
+  <div class="inner">
+    <div class="ph pp"><img src="assets/profile.jpg" alt="" onerror="this.remove()"><i>PHOTO</i></div>
+    <div class="f">
+      <div class="w big"><small>성명 / NAME</small><b>이가연 · LEE GAYEON</b></div>
+      <div><small>생년월일 / DATE OF BIRTH</small><b>2005.12.29</b></div>
+      <div><small>분야 / ROLE</small><b>종합편집 · D.I</b></div>
+      <div><small>연락처 / PHONE</small><b><a href="tel:010-8477-6211">010-8477-6211</a></b></div>
+      <div><small>이메일 / EMAIL</small><b><a href="mailto:dlrkdus229@naver.com">dlrkdus229@naver.com</a></b></div>
+      <div class="w"><small>학력 / EDUCATION</small><b>2027 서울예술대학교 졸업 · 2024 풍문고등학교 졸업</b></div>
+      <div class="w"><small>수료 · 자격 / COURSES · LICENSE</small><b>2026.12 AICRON AI 교육 과정 · 2024.08 ICA DaVinci Resolve 201 · 2024.05 운전면허 2종</b></div>
+    </div>
+    <div class="visa">EDIT<br>COLOR<br>FINISH</div>
+  </div>
+  <div class="mrz">PP&lt;EDIT&lt;LEE&lt;&lt;GAYEON&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>POSTPRODUCTION&lt;&lt;FROM&lt;SET&lt;TO&lt;FINAL&lt;CUT&lt;&lt;&lt;&lt;&lt;</div>
+</div></section>
+
+<div class="label"><b>F. 클립 인스펙터</b><span>편집 프로그램의 클립 속성 패널처럼. 편집자다운 디테일.</span></div>
+<section class="opt f-ui"><div class="insp">
+  <div class="left"><div class="ph pp"><img src="assets/profile.jpg" alt="" onerror="this.remove()"><i>PHOTO</i></div><span class="tc">LEE_GAYEON.mov</span></div>
+  <div class="right">
+    <div class="tabs"><span class="on">Inspector</span><span>Metadata</span><span>Color</span></div>
+    <h2>이가연</h2><p class="sub">Lee Gayeon · 종합편집 Post-Production Editor</p>
+    <div class="grp"><h3>CLIP INFO</h3>
+      <div class="row"><span>Date Created</span><b>2005.12.29</b></div>
+      <div class="row"><span>Phone</span><b><a href="tel:010-8477-6211">010-8477-6211</a></b></div>
+      <div class="row"><span>Email</span><b><a href="mailto:dlrkdus229@naver.com">dlrkdus229@naver.com</a></b></div>
+    </div>
+    <div class="grp"><h3>EDUCATION</h3>
+      <div class="row"><span>2027</span><b>서울예술대학교 졸업</b></div>
+      <div class="row"><span>2024</span><b>풍문고등학교 졸업</b></div>
+    </div>
+    <div class="grp"><h3>COURSES · LICENSE</h3>
+      <div class="row"><span>2026.12</span><b>미디어 아카데미 AI(AICRON) 교육 과정 이수</b></div>
+      <div class="row"><span>2024.08</span><b><i>D.I</i>SCHOOL OF COLOR ICA DaVinci Resolve 201</b></div>
+      <div class="row"><span>2024.05</span><b>운전면허 2종</b></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="label"><b>G. 필름 스트립</b><span>이력을 필름 프레임으로 한 칸씩. 옆으로 넘겨 보는 구성.</span></div>
+<section class="opt g"><div>
+  <div class="strip"><div class="frames">
+    <div class="frm me" style="--bg:#f3eee5"><div class="ph pp"><img src="assets/profile.jpg" alt="" onerror="this.remove()"><i>PHOTO</i></div><h2>이가연<span>Lee Gayeon · 종합편집</span></h2></div>
+    <div class="frm" style="--bg:#ffd23f"><small>CONTACT</small><b><a href="tel:010-8477-6211">010-8477-6211</a><br><a href="mailto:dlrkdus229@naver.com">dlrkdus229@naver.com</a><span>BIRTH 2005.12.29</span></b></div>
+    <div class="frm" style="--bg:#8ec5ff"><small>EDUCATION</small><b>서울예술대학교 졸업<span>2027</span>풍문고등학교 졸업<span>2024</span></b></div>
+    <div class="frm" style="--bg:#ff8fc7"><small>COURSE</small><b>SCHOOL OF COLOR ICA DaVinci Resolve 201<span>2024.08</span></b></div>
+    <div class="frm" style="--bg:#3ddc97"><small>COURSE</small><b>미디어 아카데미 AI(AICRON) 교육 과정 이수<span>2026.12</span></b></div>
+    <div class="frm" style="--bg:#ff6b4a"><small>LICENSE</small><b>운전면허 2종<span>2024.05</span></b></div>
+  </div></div>
+  <div class="hint">← 옆으로 스크롤 →</div>
+</div></section>
+
+<div class="label"><b>H. 매거진 커버</b><span>잡지 표지처럼. 정보가 표지 헤드라인이 되는 가장 대담한 버전.</span></div>
+<section class="opt h"><div class="mag">
+  <div>
+    <div class="mast">GAYEON<span>.</span></div>
+    <div class="issue"><span>ISSUE 2026</span><span>POST-PRODUCTION</span><span>VOL. 13 WORKS</span></div>
+    <div class="lines">
+      <div class="ln" style="--lc:#ff4f3a"><small>COVER STORY</small><b>현장에서 마스터까지, 종합편집자 이가연</b></div>
+      <div class="ln" style="--lc:#2f5bff"><small>EDUCATION</small><b>2027 서울예술대학교 졸업 · 2024 풍문고등학교 졸업</b></div>
+      <div class="ln" style="--lc:#3ddc97"><small>COURSES</small><b>2024.08 ICA DaVinci Resolve 201 · 2026.12 AICRON AI 교육 과정</b></div>
+      <div class="ln" style="--lc:#ff8fc7"><small>LICENSE</small><b>2024.05 운전면허 2종</b></div>
+    </div>
+  </div>
+  <div class="side">
+    <div class="ph pp"><img src="assets/profile.jpg" alt="" onerror="this.remove()"><i>PHOTO</i></div>
+    <div class="cap"><b>이가연</b>Lee Gayeon · 2005.12.29</div>
+    <div class="contact"><a href="tel:010-8477-6211">010-8477-6211</a><br><a href="mailto:dlrkdus229@naver.com">dlrkdus229@naver.com</a></div>
+    <div class="bar" id="barcode"></div>
+  </div>
+</div></section>
+
+<script src="js/data.js"></script>
+<script>
+  // C: 연도별 이벤트 + 작품 수 (data.js 기준)
+  const works = window.WORKS || [];
+  const byYear = y => works.filter(w => w.production.startsWith(y)).map(w => w.title);
+  const Y = [
+    ['2024', [['EDUCATION', '풍문고등학교 졸업', 'var(--c6)'], ['LICENSE · 05', '운전면허 2종 취득', 'var(--c3)'], ['COURSE · 08', 'SCHOOL OF COLOR ICA DaVinci Resolve 201', 'var(--c5)']]],
+    ['2025', []], ['2026', [['COURSE · 12', '미디어 아카데미 AI(AICRON) 교육 과정 이수', 'var(--c5)']]],
+    ['2027', [['EDUCATION', '서울예술대학교 졸업', 'var(--c6)']]],
+  ];
+  document.getElementById('line').innerHTML = Y.map(([y, ev]) => {
+    const ws = byYear(y);
+    return `<div class="yr"><span class="y">${y}</span><ul>
+      ${ev.map(([k, t, c]) => `<li style="--bg:${c}"><small>${k}</small>${t}</li>`).join('')}
+      ${ws.length ? `<li class="work"><small>WORKS · ${ws.length}편</small>${ws.join(' · ')}</li>` : ''}
+    </ul></div>`;
+  }).join('');
+  // H: 장식용 바코드
+  const bc = document.getElementById('barcode'); if (bc) bc.innerHTML = Array.from({ length: 34 }, (_, i) => `<i style="width:${[1,2,3,1,2][(i * 7) % 5]}px"></i>`).join('');
+</script>
+</body>
+</html>

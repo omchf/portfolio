@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>레드 색감 + 모아보기 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Pretendard, sans-serif; background: #111; color: #eee; height: 100vh; display: flex; flex-direction: column; }
+  .bar { display: flex; gap: 8px; align-items: center; padding: 10px 16px; border-bottom: 1px solid #252525; overflow-x: auto; flex-shrink: 0; }
+  .bar b { font-size: 12px; letter-spacing: .14em; opacity: .55; width: 92px; flex-shrink: 0; }
+  button { display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; border-radius: 999px; border: 1px solid #333; background: none; color: #ddd; font: 700 13px Pretendard, sans-serif; cursor: pointer; white-space: nowrap; }
+  button.on { background: #fff; color: #111; border-color: #fff; }
+  .sw { display: flex; border-radius: 999px; overflow: hidden; height: 20px; box-shadow: 0 0 0 1px rgba(255,255,255,.2); }
+  .sw i { width: 12px; }
+  .ic { width: 20px; height: 20px; display: grid; place-items: center; font-size: 13px; }
+  .note { padding: 7px 16px; font-size: 13px; color: #aaa; border-bottom: 1px solid #252525; flex-shrink: 0; }
+  iframe { flex: 1; width: 100%; border: 0; background: #000; }
+</style>
+</head>
+<body>
+<div class="bar" id="colors"><b>COLOR</b></div>
+<div class="bar" id="grids"><b>모아보기</b></div>
+<div class="note" id="note"></div>
+<iframe id="view" title="미리보기"></iframe>
+<script>
+  // 색감 3개 × 모아보기 디자인 3개를 조합해서 메인 페이지를 미리보기. 처음엔 작품 영역으로 바로 스크롤.
+  const COLORS = [
+    ['color', '지금 색', ['#1c1a17', '#f3eee5', '#ff6b4a', '#ffd23f', '#3ddc97']],
+    ['brick', 'A. BRICK · CHARCOAL', ['#151414', '#2a2827', '#8f8a87', '#ecebe8', '#d55652', '#a8403d']],
+    ['redline', 'B. REDLINE · CONCRETE', ['#1a1b1d', '#45484d', '#7d8086', '#d3d5d9', '#e6e7e9', '#d55652']],
+    ['blush', 'C. BLUSH · INK', ['#131212', '#3b3534', '#b8b0ad', '#f3d6d3', '#eab3ae', '#d55652']],
+  ];
+  const GRIDS = [
+    ['cards', '지금 카드', '▦'], ['list', 'A. 인덱스 리스트', '☰'], ['poster', 'B. 포스터 월', '▮▮'], ['bento', 'C. 벤토 모자이크', '▙'],
+    ['strip', 'D. 필름 스트립', '🎞'], ['zigzag', 'E. 지그재그 피처', '⇄'], ['contact', 'F. 컨택트 시트', '▤'], ['hover', 'G. 호버 프리뷰', '◧'], ['masonry', 'H. 메이슨리', '▚'],
+  ];
+  const DESC = {
+    brick: '레드를 주인공으로, 차콜과 웜그레이가 받쳐줌', redline: '차가운 콘크리트 회색 위주에 레드는 선처럼 포인트만', blush: '레드에서 번진 블러시 핑크 톤 + 잉크 블랙, 부드럽고 세련됨', color: '지금 다채로운 색',
+    strip: '챕터마다 필름 띠 하나. 옆으로 넘겨 보는 가로 스크롤', zigzag: '큰 스틸과 글이 좌우로 번갈아 나오는 잡지 피처. 로그라인까지', contact: '필름 컨택트 시트처럼 촘촘한 썸네일. 올리면 제목·역할이 나타남', hover: '왼쪽은 큰 제목 목록, 올리면 오른쪽 큰 화면에 그 작품 스틸', masonry: '높이가 다른 카드들이 벽돌처럼 쌓이는 구성. 사진 + 작품 색 캡션',
+    cards: '지금 버전', list: '썸네일 + 큰 제목 + 역할·정보를 한 줄씩. 잡지 목차처럼 정돈', poster: '세로 포스터 카드. 사진이 꽉 차고 아래 작품 색 띠에 역할', bento: '첫 작품을 크게, 나머지를 다양한 크기 타일로. 사진 중심',
+  };
+  let color = 'blush', grid = 'strip';
+  const view = document.getElementById('view'), note = document.getElementById('note');
+  function load() {
+    view.src = `../index.html?theme=${color}&grid=${grid}#ch-drama`;
+    note.textContent = `색: ${DESC[color]}  |  모아보기: ${DESC[grid]}`;
+  }
+  function mk(barId, list, key, render) {
+    const bar = document.getElementById(barId);
+    list.forEach(item => {
+      const b = document.createElement('button'); b.innerHTML = render(item); b.dataset.k = item[0];
+      b.onclick = () => { if (key === 'c') color = item[0]; else grid = item[0]; bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); load(); };
+      bar.appendChild(b);
+    });
+  }
+  mk('colors', COLORS, 'c', ([, n, sw]) => `<span class="sw">${sw.map(c => `<i style="background:${c}"></i>`).join('')}</span>${n}`);
+  mk('grids', GRIDS, 'g', ([, n, ic]) => `<span class="ic">${ic}</span>${n}`);
+  document.querySelector('#colors [data-k=blush]').classList.add('on');
+  document.querySelector('#grids [data-k=strip]').classList.add('on');
+  load();
+</script>
+</body>
+</html>

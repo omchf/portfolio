@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>표지 목차 시안 5개</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 표지 아래 목차 시안. 위에 표지 축소판을 함께 두어 실제 느낌으로 비교 */
+  :root { --ink: #1c1a17; --cream: #f3eee5; --mono: ui-monospace, 'SF Mono', Menlo, monospace; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Pretendard, sans-serif; -webkit-font-smoothing: antialiased; background: var(--ink); color: var(--cream); }
+  button { font-family: inherit; cursor: pointer; }
+  .label { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; gap: 12px; padding: 10px clamp(16px, 4vw, 56px); background: #ffd23f; color: var(--ink); font-size: 14px; }
+  .label b { font-size: 15px; } .label span { opacity: .75; }
+  .opt { padding: 56px clamp(16px, 4vw, 56px) 72px; border-bottom: 1px solid rgba(243,238,229,.1); }
+  .box { max-width: 1100px; margin: 0 auto; }
+  /* 표지 축소판 */
+  .mini { display: grid; grid-template-columns: max-content 1fr; gap: 40px; align-items: end; margin-bottom: 40px; opacity: .9; }
+  .mini h1 { margin: 0; font-size: clamp(64px, 11vw, 150px); font-weight: 900; letter-spacing: -.07em; line-height: .8; }
+  .mini h1 span { display: block; } .mini .fo { background: linear-gradient(90deg, #ff6b4a, #ffd23f 30%, #3ddc97 55%, #2f5bff 78%, #ff8fc7); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .1em; }
+  .mini p { margin: 0; max-width: 340px; font-size: 14px; line-height: 1.7; color: rgba(243,238,229,.7); }
+  @media (max-width: 760px) { .mini { grid-template-columns: 1fr; gap: 16px; } }
+
+  /* A. 지금 버전 */
+  .a { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .a button { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; text-align: left; padding: 12px 14px 12px 16px; border-radius: 14px; color: var(--cream); background: rgba(243,238,229,.04); border: 1px solid rgba(243,238,229,.14); overflow: hidden; transition: color .3s, border-color .3s; }
+  .a button::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--cc); transition: width .35s; }
+  .a button:hover { color: var(--ink); border-color: var(--cc); } .a button:hover::before { width: 100%; }
+  .a button > * { position: relative; }
+  .a .no { font: 700 12px var(--mono); color: var(--cc); } .a button:hover .no { color: var(--ink); }
+  .a b { display: block; font-size: 16px; } .a small { font: 600 10px var(--mono); letter-spacing: .12em; opacity: .55; }
+  .a .st { display: flex; } .a .st i { width: 30px; height: 30px; border-radius: 8px; background: center/cover; box-shadow: 0 0 0 2px var(--ink); margin-left: -12px; transition: margin .35s; } .a .st i:first-child { margin-left: 0; }
+  .a button:hover .st i { margin-left: 3px; } .a button:hover .st i:first-child { margin-left: 0; }
+  @media (max-width: 760px) { .a { grid-template-columns: 1fr; } }
+
+  /* B. 텍스트 인덱스 (상자 없음) */
+  .b { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(243,238,229,.25); }
+  .b button { background: none; border: 0; color: var(--cream); text-align: left; padding: 16px 18px 14px 0; display: flex; align-items: baseline; gap: 12px; border-right: 1px solid rgba(243,238,229,.12); position: relative; }
+  .b button:last-child { border-right: 0; }
+  .b button + button { padding-left: 18px; }
+  .b .no { font: 700 12px var(--mono); color: var(--cc); }
+  .b b { font-size: clamp(18px, 1.8vw, 24px); font-weight: 800; letter-spacing: -.03em; }
+  .b .ct { margin-left: auto; font: 700 12px var(--mono); opacity: .5; }
+  .b button::after { content: ''; position: absolute; left: 0; right: 18px; top: -1px; height: 2px; background: var(--cc); transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .b button + button::after { left: 18px; }
+  .b button:hover::after { transform: scaleX(1); }
+  .b button:hover b { color: var(--cc); }
+  @media (max-width: 760px) { .b { grid-template-columns: 1fr; } .b button { border-right: 0; border-bottom: 1px solid rgba(243,238,229,.12); padding-left: 0 !important; } }
+
+  /* C. 미니 필름 스트립 */
+  .c { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .c button { background: none; border: 0; color: var(--cream); text-align: left; padding: 0; }
+  .c .film { position: relative; background: #0d0c0b; border-radius: 6px; padding: 10px 6px; display: flex; gap: 3px; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .c .film::before, .c .film::after { content: ''; position: absolute; left: 0; right: 0; height: 4px; background: repeating-linear-gradient(90deg, transparent 0 5px, rgba(243,238,229,.5) 5px 11px, transparent 11px 15px); }
+  .c .film::before { top: 3px; } .c .film::after { bottom: 3px; }
+  .c .film i { flex: 1; aspect-ratio: 16/10; background: center/cover; border-radius: 2px; filter: grayscale(.6) brightness(.75); transition: filter .3s; }
+  .c button:hover .film { transform: translateY(-3px); } .c button:hover .film i { filter: none; }
+  .c .cap { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; }
+  .c .cap .no { font: 700 11px var(--mono); color: var(--cc); } .c .cap b { font-size: 15px; } .c .cap small { margin-left: auto; font: 600 10px var(--mono); opacity: .5; }
+  @media (max-width: 760px) { .c { grid-template-columns: 1fr; } }
+
+  /* D. 비율 타임라인 바 */
+  .d .bar { display: flex; gap: 4px; height: 54px; }
+  .d button { flex: var(--n) 1 0; position: relative; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--cc) 22%, transparent); color: var(--cream); text-align: left; padding: 0 14px; display: flex; align-items: center; gap: 10px; overflow: hidden; transition: flex-grow .45s cubic-bezier(.2,.7,.2,1), background .3s, color .3s; min-width: 0; }
+  .d button::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--cc); }
+  .d button:hover { flex-grow: calc(var(--n) * 1.6); background: var(--cc); color: var(--ink); }
+  .d .no { font: 700 11px var(--mono); opacity: .8; } .d b { font-size: 15px; white-space: nowrap; } .d small { margin-left: auto; font: 700 11px var(--mono); opacity: .7; white-space: nowrap; }
+  .d .ruler { display: flex; justify-content: space-between; font: 10px var(--mono); color: rgba(243,238,229,.4); margin-bottom: 6px; }
+  @media (max-width: 760px) { .d .bar { flex-direction: column; height: auto; } .d button { height: 48px; flex: none; } }
+
+  /* E. 알약 칩 */
+  .e { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .e .lead { font: 700 11px var(--mono); letter-spacing: .16em; opacity: .5; margin-right: 6px; }
+  .e button { display: inline-flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 999px; border: 1px solid rgba(243,238,229,.2); background: none; color: var(--cream); font-size: 15px; font-weight: 800; transition: background .25s, color .25s, border-color .25s; }
+  .e button i { width: 9px; height: 9px; border-radius: 50%; background: var(--cc); }
+  .e button span { min-width: 30px; height: 30px; padding: 0 8px; border-radius: 999px; background: rgba(243,238,229,.08); display: grid; place-items: center; font: 700 12px var(--mono); }
+  .e button:hover { background: var(--cc); border-color: var(--cc); color: var(--ink); }
+  .e button:hover i { background: var(--ink); } .e button:hover span { background: rgba(0,0,0,.12); }
+  .e .scroll { margin-left: auto; font: 700 11px var(--mono); letter-spacing: .16em; opacity: .5; animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(4px); } }
+</style>
+</head>
+<body>
+<template id="mini"><div class="mini"><h1><span>PORT</span><span class="fo">FOLIO</span></h1><p>편집실에 앉기 전에 현장에서 먼저 흐름을 읽습니다. 촬영 현장의 리듬과 이야기의 방향을 함께 기억하며 편집, 색보정, 종합편집까지 이어가는 편집자 이가연입니다.</p></div></template>
+
+<div class="label"><b>A. 지금 버전</b><span>얇은 인덱스 카드 + 썸네일 3장 (비교용)</span></div>
+<section class="opt"><div class="box"><div class="slot"></div><div class="a" id="A"></div></div></section>
+
+<div class="label"><b>B. 텍스트 인덱스</b><span>상자 없이 선과 글자만. 마우스를 올리면 위에 챕터 색 선이 그어짐</span></div>
+<section class="opt"><div class="box"><div class="slot"></div><div class="b" id="B"></div></div></section>
+
+<div class="label"><b>C. 미니 필름 스트립</b><span>챕터마다 작은 필름 띠. 평소 흑백, 올리면 컬러</span></div>
+<section class="opt"><div class="box"><div class="slot"></div><div class="c" id="C"></div></div></section>
+
+<div class="label"><b>D. 비율 타임라인 바</b><span>작품 수 비율로 나뉜 한 줄 타임라인. 올리면 그 챕터가 늘어나며 색이 참</span></div>
+<section class="opt"><div class="box"><div class="slot"></div><div class="d"><div class="ruler"><span>00:00</span><span>13 WORKS · 3 CHAPTERS</span><span>END</span></div><div class="bar" id="D"></div></div></div></section>
+
+<div class="label"><b>E. 알약 칩</b><span>가장 작고 가벼운 버전. 옆에 SCROLL 안내</span></div>
+<section class="opt"><div class="box"><div class="slot"></div><div class="e" id="E"></div></div></section>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+  const e = PF.esc, pad = n => String(n).padStart(2, '0');
+  const CH = [['드라마·영화', '#ff6b4a'], ['광고·홍보', '#ffd23f'], ['MV·댄스필름', '#3ddc97']].map(([key, cc], i) => ({ key, cc, no: pad(i + 1), works: PF.works.filter(w => PF.formatGroup(w) === key) }));
+  document.querySelectorAll('.slot').forEach(s => s.replaceWith(document.getElementById('mini').content.cloneNode(true)));
+  const thumbs = (ch, n) => ch.works.slice(0, n).map(w => `<i style="background-image:url('${w.images[0]}')"></i>`).join('');
+  document.getElementById('A').innerHTML = CH.map(c => `<button style="--cc:${c.cc}"><span class="no">${c.no}</span><span><b>${c.key}</b><small>${pad(c.works.length)} WORKS</small></span><span class="st">${thumbs(c, 3)}</span></button>`).join('');
+  document.getElementById('B').innerHTML = CH.map(c => `<button style="--cc:${c.cc}"><span class="no">${c.no}</span><b>${c.key}</b><span class="ct">${pad(c.works.length)}</span></button>`).join('');
+  document.getElementById('C').innerHTML = CH.map(c => `<button style="--cc:${c.cc}"><div class="film">${thumbs(c, 4)}</div><div class="cap"><span class="no">${c.no}</span><b>${c.key}</b><small>${pad(c.works.length)} WORKS</small></div></button>`).join('');
+  document.getElementById('D').innerHTML = CH.map(c => `<button style="--cc:${c.cc};--n:${c.works.length}"><span class="no">${c.no}</span><b>${c.key}</b><small>${pad(c.works.length)}</small></button>`).join('');
+  document.getElementById('E').innerHTML = `<span class="lead">INDEX</span>` + CH.map(c => `<button style="--cc:${c.cc}"><i></i>${c.key}<span>${c.works.length}</span></button>`).join('') + `<span class="scroll">SCROLL ↓</span>`;
+</script>
+</body>
+</html>

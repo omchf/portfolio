@@ -32,6 +32,8 @@
 .pf-credits { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; margin: 0; font-size: 14px; line-height: 1.5; }
 .pf-credits dt { opacity: .5; }
 .pf-credits dd { margin: 0; word-break: keep-all; }
-.pf-stills { columns: 2 320px; column-gap: 12px; }
-.pf-stills img { width: 100%; display: block; margin-bottom: 12px; break-inside: avoid; }
+/* 스틸: 왼쪽→오른쪽, 위→아래 순서로 2열 (같은 비율 칸에 맞춰 줄이 가지런하게) */
+.pf-stills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.pf-stills img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 4px; }
+@media (max-width: 560px) { .pf-stills { grid-template-columns: 1fr; } }
 .pf-empty { opacity: .5; }

@@ -8,7 +8,7 @@
     "runtime": "25m",
     "logline": "임신으로 볼쇼이 발레단 입단을 포기한 인주는 열일곱 딸 소유가 볼쇼이 발레학교에 합격하자 함께 러시아로 갈 준비를 한다. 그러나 소유가 혼자 떠나겠다고 하자, 누구보다 딸의 꿈을 응원해 온 인주는 소유 몰래 유학을 막으려 한다.",
     "links": [
-      "https://naver.me/F1aOpEPY"
+      "https://drive.google.com/file/d/1HI4v_JtCX-lYYkGZLclmx81F9exbqDeG/view?usp=sharing"
     ],
     "slug": "point-to-tomato",
     "year": "2026"
@@ -104,7 +104,8 @@
       "https://drive.google.com/file/d/1Gl1qc_UBlW05wt3cC2jvBny6zsBUywUo/view?usp=sharing"
     ],
     "slug": "lighthouse",
-    "year": "2025"
+    "year": "2025",
+    "cover": 3
   },
   {
     "title": "한호흡",
@@ -120,12 +121,12 @@
       },
       {
         "label": "공모전",
-        "value": "2025 전문대학 혁신지원 사업 A-PRO PRISM 제1회 영상 공모전"
+        "value": "2025 전문대학 혁신지원 사업 A-PRO PRISM 제1회 영상 공모전 최우수상"
       }
     ],
     "logline": "퇴근 후, 몸도 마음도 지친 하루. 우연히 들어간 술집. 시끄러운 소음이 신경을 긁습니다. 그런데 그 소음이 리듬이 되고, 한 여인의 춤이 시작됩니다.",
     "links": [
-      "https://drive.google.com/drive/folders/19uesAixyMMyiAqh6xyAYIF5bvjrkr4Kt?usp=sharing"
+      "https://drive.google.com/file/d/18LoiRlea2w6Xd400_N0FbpQcLsPffHp8/view?usp=sharing"
     ],
     "slug": "one-breath",
     "year": "2025"
@@ -134,7 +135,7 @@
     "title": "내 택배",
     "format": "단편 드라마",
     "genre": "드라마, 가족, 성장",
-    "role": "조연출, FD, D.I",
+    "role": "조연출, D.I",
     "production": "2025.11",
     "runtime": "21m",
     "logline": "가족을 위해 쉼 없이 일해 온 택배 기사 택배는 고객 항의를 받고 찾아간 집에서 어학연수를 떠난 줄 알았던 딸 은수와 아기의 울음소리를 마주한다. 딸이 왜 자신에게만 말하지 못했는지 돌아보던 그는, 처음으로 딸의 이야기를 듣기 위해 택배 상자를 들고 그 집을 다시 찾아간다.",
@@ -197,7 +198,8 @@
       "https://youtu.be/mIoAmnl22Os"
     ],
     "slug": "hearing-loss",
-    "year": "2025"
+    "year": "2025",
+    "cover": 2
   },
   {
     "title": "HTML",

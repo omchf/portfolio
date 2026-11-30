@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>표지 제목 시안 — PORTFOLIO 메인</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 메인 표지와 같은 색·글꼴. PORTFOLIO가 주인공인 제목 5가지 */
+  :root { --ink: #1c1a17; --cream: #f3eee5; --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    --grad: linear-gradient(90deg, #ff6b4a, #ffd23f, #3ddc97, #2f5bff, #ff8fc7); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Pretendard, sans-serif; -webkit-font-smoothing: antialiased; background: var(--ink); color: var(--cream); overflow-x: hidden; }
+  .label { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; gap: 12px; padding: 10px clamp(16px, 4vw, 56px); background: #ffd23f; color: var(--ink); font-size: 14px; }
+  .label b { font-size: 15px; } .label span { opacity: .75; }
+  .cover { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; padding: 70px clamp(16px, 4vw, 56px); border-bottom: 1px solid rgba(243,238,229,.12); position: relative; overflow: hidden; }
+  .big { margin: 0; font-weight: 900; letter-spacing: -.065em; line-height: .82; font-size: 17.2vw; white-space: nowrap; margin-left: -.04em; }
+  .g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .meta { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 700 clamp(11px, 1.1vw, 14px) var(--mono); letter-spacing: .16em; opacity: .7; }
+  .tagline { font-size: clamp(22px, 3.4vw, 52px); font-weight: 900; letter-spacing: -.04em; line-height: 1; }
+  p.lead { font-size: clamp(16px, 1.5vw, 20px); font-weight: 600; max-width: 560px; margin: 0; line-height: 1.55; word-break: keep-all; opacity: .9; }
+
+  /* A. 화면을 꽉 채우는 PORTFOLIO */
+  .a .meta { margin-bottom: 2vw; }
+  .a .bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-top: 3vw; }
+
+  /* B. PORT / FOLIO 두 줄 */
+  .b .wrap { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
+  @media (max-width: 860px) { .b .wrap { grid-template-columns: 1fr; } }
+  .b .big { font-size: 25vw; line-height: .78; }
+  .b .big span { display: block; }
+  .b .info { display: flex; flex-direction: column; gap: 18px; max-width: 360px; padding-bottom: 2vw; }
+  .b .info .meta { flex-direction: column; gap: 4px; }
+
+  /* C. 글자마다 챕터 색 */
+  .c .big span { display: inline-block; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+  .c .big span:hover { transform: translateY(-4%) rotate(-4deg); }
+  .c .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-top: 3vw; }
+  .c .meta { margin-bottom: 2.4vw; }
+
+  /* D. 슬레이트 띠 */
+  .d .clap { height: clamp(26px, 3.2vw, 46px); background: repeating-linear-gradient(-55deg, #ff6b4a 0 3vw, #ffd23f 3vw 6vw, #3ddc97 6vw 9vw, #2f5bff 9vw 12vw, #ff8fc7 12vw 15vw); border-radius: 6px; margin: 2vw 0 1.6vw; }
+  .d .slate { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid rgba(243,238,229,.25); }
+  @media (max-width: 760px) { .d .slate { grid-template-columns: 1fr 1fr; } }
+  .d .slate div { padding: 12px 14px 0 0; }
+  .d .slate small { display: block; font: 700 10px var(--mono); letter-spacing: .16em; opacity: .55; }
+  .d .slate b { font-size: clamp(16px, 1.6vw, 22px); font-weight: 900; letter-spacing: -.02em; }
+  .d p.lead { margin-top: 26px; }
+
+  /* E. 스틸로 채운 글자 */
+  .e .big { background-image: var(--img); background-size: cover; background-position: 50% 40%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: pan 18s ease-in-out infinite alternate; filter: brightness(1.45) saturate(1.25) contrast(1.05); }
+  @keyframes pan { to { background-position: 50% 70%; } }
+  .e .meta { margin-bottom: 2vw; }
+  .e .bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-top: 3vw; }
+  .e .tagline .g { display: inline; }
+</style>
+</head>
+<body>
+
+<div class="label"><b>A. 화면을 꽉 채우는 PORTFOLIO</b><span>가로 폭 전체를 한 단어로. 가장 강하고 단순해요</span></div>
+<section class="cover a">
+  <div class="meta"><span>LEE GAYEON</span><span>POST-PRODUCTION EDITOR</span><span>2025—2026</span></div>
+  <h1 class="big g">PORTFOLIO</h1>
+  <div class="bottom">
+    <div class="tagline">FROM SET TO FINAL CUT.</div>
+    <p class="lead">편집실에 앉기 전에 현장에서 먼저 흐름을 읽습니다. 촬영 현장의 리듬과 이야기의 방향을 함께 기억하며 편집, 색보정, 종합편집까지 이어가는 편집자 이가연입니다.</p>
+  </div>
+</section>
+
+<div class="label"><b>B. PORT / FOLIO 두 줄</b><span>더 크고 묵직하게. 오른쪽에 소개를 함께</span></div>
+<section class="cover b">
+  <div class="wrap">
+    <h1 class="big"><span>PORT</span><span class="g">FOLIO</span></h1>
+    <div class="info">
+      <div class="meta"><span>LEE GAYEON</span><span>POST-PRODUCTION · 2025—2026</span></div>
+      <div class="tagline">FROM SET TO<br>FINAL CUT.</div>
+      <p class="lead">편집실에 앉기 전에 현장에서 먼저 흐름을 읽습니다. 촬영 현장의 리듬과 이야기의 방향을 함께 기억하며 편집, 색보정, 종합편집까지 이어가는 편집자 이가연입니다.</p>
+    </div>
+  </div>
+</section>
+
+<div class="label"><b>C. 글자마다 다른 색</b><span>사이트의 작품 색을 한 글자씩. 마우스를 올리면 글자가 살짝 움직여요</span></div>
+<section class="cover c">
+  <div class="meta"><span>LEE GAYEON</span><span>13 WORKS · 2025—2026</span></div>
+  <h1 class="big" id="cword">PORTFOLIO</h1>
+  <div class="row">
+    <div class="tagline">FROM SET TO FINAL CUT.</div>
+    <p class="lead">편집실에 앉기 전에 현장에서 먼저 흐름을 읽습니다. 촬영 현장의 리듬과 이야기의 방향을 함께 기억하며 편집, 색보정, 종합편집까지 이어가는 편집자 이가연입니다.</p>
+  </div>
+</section>
+
+<div class="label"><b>D. 슬레이트 띠</b><span>PORTFOLIO 아래 클래퍼보드 줄무늬와 촬영 슬레이트 정보</span></div>
+<section class="cover d">
+  <h1 class="big">PORTFOLIO</h1>
+  <div class="clap"></div>
+  <div class="slate">
+    <div><small>EDITOR</small><b>LEE GAYEON</b></div>
+    <div><small>ROLE</small><b>POST-PRODUCTION</b></div>
+    <div><small>WORKS</small><b>13</b></div>
+    <div><small>SCENE</small><b>FROM SET TO FINAL CUT.</b></div>
+  </div>
+  <p class="lead">편집실에 앉기 전에 현장에서 먼저 흐름을 읽습니다. 촬영 현장의 리듬과 이야기의 방향을 함께 기억하며 편집, 색보정, 종합편집까지 이어가는 편집자 이가연입니다.</p>
+</section>
+
+<div class="label"><b>E. 작품 스틸로 채운 글자</b><span>PORTFOLIO 글자 안에 실제 작품 장면이 천천히 흘러가요</span></div>
+<section class="cover e">
+  <div class="meta"><span>LEE GAYEON</span><span>POST-PRODUCTION EDITOR</span><span>2025—2026</span></div>
+  <h1 class="big" id="eword">PORTFOLIO</h1>
+  <div class="bottom">
+    <div class="tagline">FROM SET TO <span class="g">FINAL CUT.</span></div>
+    <p class="lead">편집실에 앉기 전에 현장에서 먼저 흐름을 읽습니다. 촬영 현장의 리듬과 이야기의 방향을 함께 기억하며 편집, 색보정, 종합편집까지 이어가는 편집자 이가연입니다.</p>
+  </div>
+</section>
+
+<script src="js/data.js"></script>
+<script>
+  // C: 글자마다 작품 색
+  const C = ['#ff6b4a', '#ffd23f', '#3ddc97', '#2f5bff', '#ff8fc7', '#ff9f1c', '#8ec5ff', '#b8e05c', '#c2185b'];
+  const cw = document.getElementById('cword');
+  cw.innerHTML = [...'PORTFOLIO'].map((ch, i) => `<span style="color:${C[i]}">${ch}</span>`).join('');
+  // E: 작품 스틸 한 장을 골라 글자 안에 (몇 초마다 다른 작품으로)
+  const pics = (window.WORKS || []).filter(w => w.images.length).map(w => w.images[0]);
+  const ew = document.getElementById('eword');
+  let k = 0; const set = () => { ew.style.setProperty('--img', `url("${pics[k % pics.length]}")`); k++; };
+  set(); setInterval(set, 4000);
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXT CUT 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Pretendard, sans-serif; background: #111; color: #eee; height: 100vh; display: flex; flex-direction: column; }
+  .bar { display: flex; gap: 8px; align-items: center; padding: 10px 16px; border-bottom: 1px solid #252525; overflow-x: auto; flex-shrink: 0; }
+  .bar b { font-size: 12px; letter-spacing: .14em; opacity: .55; width: 92px; flex-shrink: 0; }
+  button { display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; border-radius: 999px; border: 1px solid #333; background: none; color: #ddd; font: 700 13px Pretendard, sans-serif; cursor: pointer; white-space: nowrap; }
+  button.on { background: #fff; color: #111; border-color: #fff; }
+  .sw { display: flex; border-radius: 999px; overflow: hidden; height: 20px; box-shadow: 0 0 0 1px rgba(255,255,255,.2); }
+  .sw i { width: 12px; }
+  .ic { width: 20px; height: 20px; display: grid; place-items: center; font-size: 13px; }
+  .note { padding: 7px 16px; font-size: 13px; color: #aaa; border-bottom: 1px solid #252525; flex-shrink: 0; }
+  iframe { flex: 1; width: 100%; border: 0; background: #000; }
+</style>
+</head>
+<body>
+<div class="bar" id="grids"><b>NEXT CUT</b></div>
+<div class="note" id="note"></div>
+<iframe id="view" title="미리보기"></iframe>
+<script>
+  // 마지막 NEXT CUT? 섹션 시안 비교. 처음엔 그 섹션으로 바로 스크롤.
+  const ENDS = [
+    ['now', '지금 버전', '▣'], ['slate', 'A. 슬레이트', '🎬'], ['credits', 'B. 엔딩 크레딧', '☰'],
+    ['timeline', 'C. 타임라인 끝', '▭'], ['split', 'D. 컬러 블록 분할', '◧'], ['marquee', 'E. 흐르는 타이포', '⇆'],
+    ['minimal', 'F. 미니멀 에디토리얼', '—'], ['solid', 'G. 레드 풀 컬러', '■'], ['mail', 'H. 이메일 주인공', '@'], ['line', 'I. 라인 분할', '│'], ['ticker', 'J. 한 줄 티커', '→'],
+  ];
+  const DESC = {
+    now: '지금 버전: 큰 NEXT CUT? + 이메일 버튼',
+    slate: '촬영장 슬레이트(클래퍼보드) 모양. SCENE YOURS · TAKE 01 · 오늘 날짜 + 연락처',
+    credits: '영화 엔딩 크레딧처럼 역할 — 이름이 가운데 정렬로 흐르고 마지막에 NEXT CUT?',
+    timeline: '편집 타임라인의 끝. 챕터 클립 뒤에 비어 있는 “+ 다음 프로젝트” 클립과 재생헤드',
+    split: '왼쪽 레드 블록에 큰 NEXT CUT?, 오른쪽에 한 줄 메시지와 이메일·전화·처음으로 목록',
+    marquee: '큰 글씨가 좌우로 흐르는 3줄 + 가운데 연락처 카드',
+    minimal: '크림 배경에 큰 NEXT CUT? (물음표만 레드), 아래 얇은 선으로 이메일·전화 두 칸',
+    solid: '레드 한 가지 배경에 가운데 NEXT CUT?, 버튼 없이 텍스트 링크만',
+    mail: '블랙 배경에 이메일 주소 자체를 크게. 작은 레드 NEXT CUT? + 전화·처음으로',
+    line: '(적용됨) 어두운 배경, 왼쪽 NEXT CUT? / 오른쪽 메시지와 목록, 오른쪽 아래 TOP ↑',
+    ticker: 'E를 가볍게: 위아래 얇은 선 사이로 한 줄만 천천히 흐르고 아래 연락처 두 칸',
+  };
+  let cur = 'minimal';
+  const view = document.getElementById('view'), note = document.getElementById('note'), bar = document.getElementById('grids');
+  function load() { view.src = `../index.html?end=${cur}#contact`; note.textContent = DESC[cur]; }
+  ENDS.forEach(([k, n, ic]) => {
+    const b = document.createElement('button'); b.innerHTML = `<span class="ic">${ic}</span>${n}`; b.dataset.k = k;
+    b.onclick = () => { cur = k; bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); load(); };
+    bar.appendChild(b);
+  });
+  bar.querySelector('[data-k=minimal]').classList.add('on');
+  load();
+</script>
+</body>
+</html>

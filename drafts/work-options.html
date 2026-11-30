@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>작품 화면 시안 5개</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 한 장씩 보기의 작품 화면 시안. 시안마다 다른 작품으로 예시 */
+  :root { --ink: #1c1a17; --cream: #f3eee5; --mono: ui-monospace, 'SF Mono', Menlo, monospace; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Pretendard, sans-serif; -webkit-font-smoothing: antialiased; background: var(--ink); color: var(--cream); }
+  button { font-family: inherit; cursor: pointer; }
+  .label { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; gap: 12px; padding: 10px clamp(16px, 4vw, 56px); background: #ffd23f; color: var(--ink); font-size: 14px; }
+  .label b { font-size: 15px; } .label span { opacity: .75; }
+  .opt { min-height: 92vh; position: relative; overflow: hidden; background: var(--c); color: var(--t); }
+  .pad { padding: 80px clamp(16px, 4vw, 56px); }
+  .lbl { font: 700 12px var(--mono); letter-spacing: .12em; opacity: .7; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { border: 2px solid currentColor; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 800; }
+  .tags span.r { background: var(--t); color: var(--c); border-color: var(--t); }
+  .go { background: var(--t); color: var(--c); border: 0; border-radius: 999px; padding: 13px 24px; font-weight: 800; font-size: 15px; }
+  .log { font-size: 16px; line-height: 1.75; word-break: keep-all; }
+
+  /* A. 지금 버전 */
+  .a { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .a h2 { margin: 12px 0 16px; font-size: clamp(52px, 8vw, 130px); font-weight: 900; letter-spacing: -.06em; line-height: .9; }
+  .a .log { margin: 18px 0 24px; max-width: 32em; }
+  .a .pics { position: relative; height: min(60vh, 520px); }
+  .a .pics img { position: absolute; object-fit: cover; border-radius: 18px; box-shadow: 0 24px 50px rgba(0,0,0,.28); }
+  .a .pics img:nth-child(1) { width: 80%; height: 64%; left: 0; top: 3%; transform: rotate(-3deg); }
+  .a .pics img:nth-child(2) { width: 56%; height: 44%; right: 0; bottom: 2%; transform: rotate(4deg); }
+  .a .num { position: absolute; right: -1vw; bottom: -5vw; font-size: 30vw; font-weight: 900; letter-spacing: -.08em; opacity: .1; line-height: 1; }
+  @media (max-width: 860px) { .a { grid-template-columns: 1fr; } }
+
+  /* B. 시네마 와이드 */
+  .b { display: flex; flex-direction: column; justify-content: flex-end; color: #fff; }
+  .b .bg { position: absolute; inset: 0; background: center / cover; }
+  .b .bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.85), rgba(0,0,0,.1) 55%, rgba(0,0,0,.35)); }
+  .b .bar { position: absolute; left: 0; right: 0; height: 7vh; background: #000; z-index: 1; } .b .bar.t { top: 0; } .b .bar.bt { bottom: 0; }
+  .b .in { position: relative; z-index: 2; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: end; padding: 0 clamp(16px, 4vw, 56px) calc(7vh + 40px); }
+  @media (max-width: 860px) { .b .in { grid-template-columns: 1fr; } }
+  .b .stripe { width: 64px; height: 6px; background: var(--c); border-radius: 3px; margin-bottom: 18px; }
+  .b h2 { margin: 10px 0 16px; font-size: clamp(52px, 8vw, 130px); font-weight: 900; letter-spacing: -.06em; line-height: .9; }
+  .b .tags span.r { background: var(--c); color: var(--t); border-color: var(--c); }
+  .b .log { margin: 0 0 22px; opacity: .9; }
+  .b .go { background: var(--c); color: var(--t); }
+
+  /* C. 에디토리얼 스플릿 */
+  .c { display: grid; grid-template-columns: 1.25fr 1fr; }
+  @media (max-width: 860px) { .c { grid-template-columns: 1fr; } }
+  .c .media { background: #0e0d0c; padding: clamp(16px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .c .main { aspect-ratio: 16/9; border-radius: 6px; overflow: hidden; }
+  .c .main img { width: 100%; height: 100%; object-fit: cover; transition: opacity .3s; }
+  .c .thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .c .thumbs img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 3px; opacity: .5; cursor: pointer; transition: opacity .2s; }
+  .c .thumbs img.on, .c .thumbs img:hover { opacity: 1; }
+  .c .panel { padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; }
+  .c h2 { margin: 10px 0 18px; font-size: clamp(44px, 6vw, 96px); font-weight: 900; letter-spacing: -.055em; line-height: .92; }
+  .c dl { display: grid; grid-template-columns: 90px 1fr; gap: 8px 14px; margin: 0 0 20px; padding: 14px 0; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; font-size: 14px; }
+  .c dt { font: 700 11px var(--mono); letter-spacing: .1em; opacity: .65; padding-top: 2px; } .c dd { margin: 0; font-weight: 700; }
+  .c .log { margin: 0 0 24px; }
+
+  /* D. 편집 프로그램 모니터 */
+  .d { background: #141416; color: #e4e4e7; }
+  .d .ui { display: grid; grid-template-columns: 1fr 320px; gap: 1px; background: #2e2e33; border: 1px solid #2e2e33; border-radius: 12px; overflow: hidden; }
+  @media (max-width: 900px) { .d .ui { grid-template-columns: 1fr; } }
+  .d .mon { background: #0b0b0c; padding: 14px; }
+  .d .bar { display: flex; justify-content: space-between; font: 700 11px var(--mono); color: #8b8b93; margin-bottom: 10px; }
+  .d .bar b { color: var(--c); font-weight: 700; }
+  .d .screen { aspect-ratio: 16/9; border-radius: 4px; overflow: hidden; background: #000; }
+  .d .screen img { width: 100%; height: 100%; object-fit: cover; }
+  .d .tl { position: relative; margin-top: 12px; display: flex; gap: 3px; height: 52px; padding: 0 2px; }
+  .d .tl span { flex: 1; background: center / cover; border-radius: 3px; opacity: .75; outline: 2px solid transparent; transition: outline-color .15s, opacity .15s; }
+  .d .tl span.at { opacity: 1; outline-color: var(--c); }
+  .d .tl .ph { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--c); left: 2px; pointer-events: none; flex: none; opacity: 1; outline: 0; border-radius: 0; }
+  .d .insp { background: #1c1c1f; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .d h2 { margin: 0; font-size: 40px; font-weight: 900; letter-spacing: -.04em; line-height: 1; }
+  .d .role { color: var(--c); font-weight: 800; }
+  .d dl { display: grid; grid-template-columns: 80px 1fr; gap: 8px 10px; margin: 0; font-size: 13px; }
+  .d dt { font: 12px var(--mono); color: #8b8b93; } .d dd { margin: 0; }
+  .d .log { font-size: 14px; color: #c4c4ca; margin: 0; }
+  .d .go { background: var(--c); color: var(--t); align-self: flex-start; }
+
+  /* E. 영화 포스터 */
+  .e { display: grid; grid-template-columns: minmax(280px, 420px) 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  @media (max-width: 860px) { .e { grid-template-columns: 1fr; } }
+  .poster { aspect-ratio: 27/40; background: #0d0c0b; color: #f3eee5; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 30px 60px rgba(0,0,0,.35); transform: rotate(-2deg); }
+  .poster .img { flex: 1; background: center / cover; position: relative; }
+  .poster .img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 50%, #0d0c0b); }
+  .poster .tt { padding: 0 20px; margin-top: -60px; position: relative; font-size: 46px; font-weight: 900; letter-spacing: -.05em; line-height: .9; }
+  .poster .bill { padding: 14px 20px 18px; font: 600 9px var(--mono); letter-spacing: .06em; line-height: 1.6; opacity: .7; text-align: center; }
+  .poster .bill b { color: var(--c); }
+  .e h2 { margin: 10px 0 18px; font-size: clamp(44px, 6vw, 96px); font-weight: 900; letter-spacing: -.055em; line-height: .92; }
+  .e .log { margin: 18px 0 24px; max-width: 32em; }
+  .e .ex { font-size: 13px; font-weight: 700; opacity: .7; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<div class="label"><b>A. 지금 버전</b><span>색면 + 기울어진 스틸 두 장 (비교용)</span></div>
+<section class="opt pad a" id="A"></section>
+
+<div class="label"><b>B. 시네마 와이드</b><span>스틸이 화면 전체를 채우는 영화 장면, 위아래 레터박스</span></div>
+<section class="opt b" id="B"></section>
+
+<div class="label"><b>C. 에디토리얼 스플릿</b><span>왼쪽 큰 스틸 + 썸네일로 넘기기, 오른쪽 색 패널에 정보표</span></div>
+<section class="opt c" id="C"></section>
+
+<div class="label"><b>D. 편집 프로그램 모니터</b><span>모니터 + 스틸 타임라인(커서를 따라 화면이 바뀜) + 인스펙터</span></div>
+<section class="opt pad d" id="D"></section>
+
+<div class="label"><b>E. 영화 포스터</b><span>작품을 포스터 한 장으로. 포스터 하단에 크레딧</span></div>
+<section class="opt pad e" id="E"></section>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+  const e = PF.esc, pad = n => String(n).padStart(2, '0');
+  const W = s => PF.works.find(w => w.slug === s);
+  const tags = w => `<div class="tags"><span class="r">${e(w.role)}</span><span>${e(w.format)}</span><span>${e(w.production)}</span><span>${e(w.runtime)}</span></div>`;
+  const set = (id, c, t) => { const el = document.getElementById(id); el.style.setProperty('--c', c); el.style.setProperty('--t', t); return el; };
+
+  // A: 기린
+  let w = W('giraffe');
+  set('A', '#ff6b4a', '#1c1a17').innerHTML = `<span class="num">02</span><div><div class="lbl">드라마·영화 02/06</div><h2>${e(w.title)}</h2>${tags(w)}<p class="log">${e(w.logline)}</p><button class="go">영상 보기 ▶</button></div>
+    <div class="pics"><img src="${w.images[0]}" alt=""><img src="${w.images[2]}" alt=""></div>`;
+
+  // B: POINTE TO TOMATO
+  w = W('point-to-tomato');
+  set('B', '#2f5bff', '#ffffff').innerHTML = `<div class="bg" style="background-image:url('${w.images[0]}')"></div><div class="bar t"></div><div class="bar bt"></div>
+    <div class="in"><div><div class="stripe"></div><div class="lbl">드라마·영화 01/06 · ${e(w.production)}</div><h2>${e(w.title)}</h2>${tags(w)}</div>
+    <div><p class="log">${e(w.logline)}</p><button class="go">영상 보기 ▶</button></div></div>`;
+
+  // C: TEMPO
+  w = W('tempo');
+  set('C', '#ffd23f', '#1c1a17').innerHTML = `<div class="media"><div class="main"><img id="c-main" src="${w.images[0]}" alt=""></div>
+      <div class="thumbs">${w.images.slice(0, 5).map((s, i) => `<img src="${s}" class="${i ? '' : 'on'}" alt="">`).join('')}</div></div>
+    <div class="panel"><div class="lbl">광고·홍보 02/05</div><h2>${e(w.title)}</h2>
+      <dl><dt>FORMAT</dt><dd>${e(w.format)}</dd><dt>ROLE</dt><dd>${e(w.role)}</dd><dt>DATE</dt><dd>${e(w.production)}</dd><dt>RUNTIME</dt><dd>${e(w.runtime)}</dd></dl>
+      <button class="go" style="align-self:flex-start">영상 보기 ▶</button></div>`;
+  document.querySelectorAll('#C .thumbs img').forEach(t => t.onmouseenter = t.onclick = () => { document.getElementById('c-main').src = t.src; document.querySelectorAll('#C .thumbs img').forEach(x => x.classList.toggle('on', x === t)); });
+
+  // D: 난청
+  w = W('hearing-loss'); const wd = w;
+  set('D', '#ff8fc7', '#1c1a17').innerHTML = `<div class="ui"><div class="mon"><div class="bar"><span>PROGRAM · ${e(w.title)}</span><b id="d-tc">00:00:00:00</b></div>
+      <div class="screen"><img id="d-img" src="${w.images[0]}" alt=""></div>
+      <div class="tl" id="d-tl">${w.images.map(s => `<span style="background-image:url('${s}')"></span>`).join('')}<i class="ph" id="d-ph"></i></div></div>
+    <div class="insp"><div class="lbl">INSPECTOR · 드라마·영화 06/06</div><h2>${e(w.title)}</h2><div class="role">${e(w.role)}</div>
+      <dl><dt>FORMAT</dt><dd>${e(w.format)}</dd><dt>GENRE</dt><dd>${e(w.genre)}</dd><dt>DATE</dt><dd>${e(w.production)}</dd><dt>RUNTIME</dt><dd>${e(w.runtime)}</dd></dl>
+      <p class="log">${e(w.logline)}</p><button class="go">영상 보기 ▶</button></div></div>`;
+  const tl = document.getElementById('d-tl'), ph = document.getElementById('d-ph'), clips = [...tl.querySelectorAll('span')];
+  tl.addEventListener('pointermove', ev => {
+    const r = tl.getBoundingClientRect(); const x = Math.min(Math.max(ev.clientX - r.left, 0), r.width - 2); ph.style.left = x + 'px';
+    const i = Math.min(clips.length - 1, Math.floor(x / r.width * clips.length));
+    clips.forEach((c, j) => c.classList.toggle('at', j === i)); document.getElementById('d-img').src = wd.images[i];
+    const s = Math.round(x / r.width * 30 * 60); document.getElementById('d-tc').textContent = `00:${pad(Math.floor(s / 60))}:${pad(s % 60)}:00`;
+  });
+
+  // E: 도도는 바로 너!
+  w = W('dodo');
+  set('E', '#3ddc97', '#1c1a17').innerHTML = `<div class="poster" style="--c:#3ddc97"><div class="img" style="background-image:url('${w.images[0]}')"></div>
+      <div class="tt">${e(w.title)}</div>
+      <div class="bill">${e(w.genre)} · ${e(w.runtime)}<br>EDIT &amp; D.I <b>이가연</b><br>${e(w.production)}</div></div>
+    <div><div class="lbl">드라마·영화 04/06</div><h2>${e(w.title)}</h2>${tags(w)}<p class="log">${e(w.logline)}</p><button class="go">영상 보기 ▶</button></div>`;
+</script>
+</body>
+</html>

@@ -9,21 +9,21 @@ window.WORKS = [
     "runtime": "25m",
     "logline": "임신으로 볼쇼이 발레단 입단을 포기한 인주는 열일곱 딸 소유가 볼쇼이 발레학교에 합격하자 함께 러시아로 갈 준비를 한다. 그러나 소유가 혼자 떠나겠다고 하자, 누구보다 딸의 꿈을 응원해 온 인주는 소유 몰래 유학을 막으려 한다.",
     "links": [
-      "https://naver.me/F1aOpEPY"
+      "https://drive.google.com/file/d/1HI4v_JtCX-lYYkGZLclmx81F9exbqDeG/view?usp=sharing"
     ],
     "slug": "point-to-tomato",
     "year": "2026",
     "images": [
-      "assets/stills/point-to-tomato/01.jpg",
-      "assets/stills/point-to-tomato/02.jpg",
-      "assets/stills/point-to-tomato/03.jpg",
-      "assets/stills/point-to-tomato/04.jpg",
-      "assets/stills/point-to-tomato/05.jpg",
-      "assets/stills/point-to-tomato/06.jpg",
-      "assets/stills/point-to-tomato/07.jpg",
-      "assets/stills/point-to-tomato/08.jpg",
-      "assets/stills/point-to-tomato/09.jpg",
-      "assets/stills/point-to-tomato/10.jpg"
+      "assets/stills/point-to-tomato/01.jpg?v=f83626ee",
+      "assets/stills/point-to-tomato/02.jpg?v=4a2342a9",
+      "assets/stills/point-to-tomato/03.jpg?v=406c951c",
+      "assets/stills/point-to-tomato/04.jpg?v=172aeefa",
+      "assets/stills/point-to-tomato/05.jpg?v=2673507e",
+      "assets/stills/point-to-tomato/06.jpg?v=dfe3f96b",
+      "assets/stills/point-to-tomato/07.jpg?v=9aadd1ff",
+      "assets/stills/point-to-tomato/08.jpg?v=2b9efb73",
+      "assets/stills/point-to-tomato/09.jpg?v=fa5dec8f",
+      "assets/stills/point-to-tomato/10.jpg?v=8dad55d2"
     ]
   },
   {
@@ -46,13 +46,12 @@ window.WORKS = [
     "slug": "giraffe",
     "year": "2026",
     "images": [
-      "assets/stills/giraffe/01.jpg",
-      "assets/stills/giraffe/02.jpg",
-      "assets/stills/giraffe/03.jpg",
-      "assets/stills/giraffe/04.jpg",
-      "assets/stills/giraffe/05.jpg",
-      "assets/stills/giraffe/06.jpg",
-      "assets/stills/giraffe/07.jpg"
+      "assets/stills/giraffe/01.jpg?v=db6fb702",
+      "assets/stills/giraffe/02.jpg?v=7deee7e7",
+      "assets/stills/giraffe/03.jpg?v=235b93f2",
+      "assets/stills/giraffe/04.jpg?v=cbabcdde",
+      "assets/stills/giraffe/05.jpg?v=89e5ab31",
+      "assets/stills/giraffe/06.jpg?v=ffc51c81"
     ]
   },
   {
@@ -69,11 +68,11 @@ window.WORKS = [
     "slug": "alone",
     "year": "2026",
     "images": [
-      "assets/stills/alone/01.jpg",
-      "assets/stills/alone/02.jpg",
-      "assets/stills/alone/03.jpg",
-      "assets/stills/alone/04.jpg",
-      "assets/stills/alone/05.jpg"
+      "assets/stills/alone/01.jpg?v=fb4abafb",
+      "assets/stills/alone/02.jpg?v=f18564af",
+      "assets/stills/alone/03.jpg?v=901f34e2",
+      "assets/stills/alone/04.jpg?v=341f93ac",
+      "assets/stills/alone/05.jpg?v=94802a39"
     ]
   },
   {
@@ -90,13 +89,13 @@ window.WORKS = [
     "slug": "dodo",
     "year": "2026",
     "images": [
-      "assets/stills/dodo/01.jpg",
-      "assets/stills/dodo/02.jpg",
-      "assets/stills/dodo/03.jpg",
-      "assets/stills/dodo/04.jpg",
-      "assets/stills/dodo/05.jpg",
-      "assets/stills/dodo/06.jpg",
-      "assets/stills/dodo/07.jpg"
+      "assets/stills/dodo/01.jpg?v=051ffbc9",
+      "assets/stills/dodo/02.jpg?v=26fcf813",
+      "assets/stills/dodo/03.jpg?v=a9d7857b",
+      "assets/stills/dodo/04.jpg?v=45f8d5eb",
+      "assets/stills/dodo/05.jpg?v=a86d451e",
+      "assets/stills/dodo/06.jpg?v=037e8145",
+      "assets/stills/dodo/07.jpg?v=b61610e5"
     ]
   },
   {
@@ -115,8 +114,12 @@ window.WORKS = [
     "slug": "aicron",
     "year": "2026",
     "images": [
-      "assets/stills/aicron/01.jpg",
-      "assets/stills/aicron/02.jpg"
+      "assets/stills/aicron/01.jpg?v=25690737",
+      "assets/stills/aicron/02.jpg?v=adc6bf74",
+      "assets/stills/aicron/03.jpg?v=0f375374",
+      "assets/stills/aicron/04.jpg?v=aec21d32",
+      "assets/stills/aicron/05.jpg?v=41387a32",
+      "assets/stills/aicron/06.jpg?v=6255d250"
     ]
   },
   {
@@ -134,17 +137,16 @@ window.WORKS = [
     "slug": "tempo",
     "year": "2026",
     "images": [
-      "assets/stills/tempo/01.jpg",
-      "assets/stills/tempo/02.jpg",
-      "assets/stills/tempo/03.jpg",
-      "assets/stills/tempo/04.jpg",
-      "assets/stills/tempo/05.jpg",
-      "assets/stills/tempo/06.jpg",
-      "assets/stills/tempo/07.jpg",
-      "assets/stills/tempo/08.jpg",
-      "assets/stills/tempo/09.jpg",
-      "assets/stills/tempo/10.jpg",
-      "assets/stills/tempo/11.jpg"
+      "assets/stills/tempo/01.jpg?v=9372388c",
+      "assets/stills/tempo/02.jpg?v=90e8be5d",
+      "assets/stills/tempo/03.jpg?v=dbce6658",
+      "assets/stills/tempo/04.jpg?v=b4fb7a1f",
+      "assets/stills/tempo/05.jpg?v=0fef3d96",
+      "assets/stills/tempo/06.jpg?v=73185c57",
+      "assets/stills/tempo/07.jpg?v=b0102627",
+      "assets/stills/tempo/08.jpg?v=012f6b35",
+      "assets/stills/tempo/09.jpg?v=e37c26e7",
+      "assets/stills/tempo/10.jpg?v=79e4eeab"
     ]
   },
   {
@@ -160,12 +162,13 @@ window.WORKS = [
     ],
     "slug": "lighthouse",
     "year": "2025",
+    "cover": 3,
     "images": [
-      "assets/stills/lighthouse/01.jpg",
-      "assets/stills/lighthouse/02.jpg",
-      "assets/stills/lighthouse/03.jpg",
-      "assets/stills/lighthouse/04.jpg",
-      "assets/stills/lighthouse/05.jpg"
+      "assets/stills/lighthouse/01.jpg?v=e83cd138",
+      "assets/stills/lighthouse/02.jpg?v=4d201b5e",
+      "assets/stills/lighthouse/03.jpg?v=7e443b1b",
+      "assets/stills/lighthouse/04.jpg?v=44f5eb88",
+      "assets/stills/lighthouse/05.jpg?v=322f6551"
     ]
   },
   {
@@ -182,27 +185,27 @@ window.WORKS = [
       },
       {
         "label": "공모전",
-        "value": "2025 전문대학 혁신지원 사업 A-PRO PRISM 제1회 영상 공모전"
+        "value": "2025 전문대학 혁신지원 사업 A-PRO PRISM 제1회 영상 공모전 최우수상"
       }
     ],
     "logline": "퇴근 후, 몸도 마음도 지친 하루. 우연히 들어간 술집. 시끄러운 소음이 신경을 긁습니다. 그런데 그 소음이 리듬이 되고, 한 여인의 춤이 시작됩니다.",
     "links": [
-      "https://drive.google.com/drive/folders/19uesAixyMMyiAqh6xyAYIF5bvjrkr4Kt?usp=sharing"
+      "https://drive.google.com/file/d/18LoiRlea2w6Xd400_N0FbpQcLsPffHp8/view?usp=sharing"
     ],
     "slug": "one-breath",
     "year": "2025",
     "images": [
-      "assets/stills/one-breath/01.jpg",
-      "assets/stills/one-breath/02.jpg",
-      "assets/stills/one-breath/03.jpg",
-      "assets/stills/one-breath/04.jpg"
+      "assets/stills/one-breath/01.jpg?v=72d04b5c",
+      "assets/stills/one-breath/02.jpg?v=83a93bcb",
+      "assets/stills/one-breath/03.jpg?v=983abff9",
+      "assets/stills/one-breath/04.jpg?v=2b81e334"
     ]
   },
   {
     "title": "내 택배",
     "format": "단편 드라마",
     "genre": "드라마, 가족, 성장",
-    "role": "조연출, FD, D.I",
+    "role": "조연출, D.I",
     "production": "2025.11",
     "runtime": "21m",
     "logline": "가족을 위해 쉼 없이 일해 온 택배 기사 택배는 고객 항의를 받고 찾아간 집에서 어학연수를 떠난 줄 알았던 딸 은수와 아기의 울음소리를 마주한다. 딸이 왜 자신에게만 말하지 못했는지 돌아보던 그는, 처음으로 딸의 이야기를 듣기 위해 택배 상자를 들고 그 집을 다시 찾아간다.",
@@ -212,12 +215,12 @@ window.WORKS = [
     "slug": "my-parcel",
     "year": "2025",
     "images": [
-      "assets/stills/my-parcel/01.jpg",
-      "assets/stills/my-parcel/02.jpg",
-      "assets/stills/my-parcel/03.jpg",
-      "assets/stills/my-parcel/04.jpg",
-      "assets/stills/my-parcel/05.jpg",
-      "assets/stills/my-parcel/06.jpg"
+      "assets/stills/my-parcel/01.jpg?v=eaf20b39",
+      "assets/stills/my-parcel/02.jpg?v=64b83fee",
+      "assets/stills/my-parcel/03.jpg?v=5e707525",
+      "assets/stills/my-parcel/04.jpg?v=267f30fa",
+      "assets/stills/my-parcel/05.jpg?v=131f0a3a",
+      "assets/stills/my-parcel/06.jpg?v=21b30b08"
     ]
   },
   {
@@ -240,7 +243,7 @@ window.WORKS = [
     "slug": "woori",
     "year": "2025",
     "images": [
-      "assets/stills/woori/01.jpg"
+      "assets/stills/woori/01.jpg?v=2067916b"
     ]
   },
   {
@@ -264,20 +267,20 @@ window.WORKS = [
     "slug": "replica",
     "year": "2025",
     "images": [
-      "assets/stills/replica/01.jpg",
-      "assets/stills/replica/02.jpg",
-      "assets/stills/replica/03.jpg",
-      "assets/stills/replica/04.jpg",
-      "assets/stills/replica/05.jpg",
-      "assets/stills/replica/06.jpg",
-      "assets/stills/replica/07.jpg",
-      "assets/stills/replica/08.jpg",
-      "assets/stills/replica/09.jpg",
-      "assets/stills/replica/10.jpg",
-      "assets/stills/replica/11.jpg",
-      "assets/stills/replica/12.jpg",
-      "assets/stills/replica/13.jpg",
-      "assets/stills/replica/14.jpg"
+      "assets/stills/replica/01.jpg?v=b003bdfe",
+      "assets/stills/replica/02.jpg?v=cf01cb63",
+      "assets/stills/replica/03.jpg?v=6f848435",
+      "assets/stills/replica/04.jpg?v=e322d874",
+      "assets/stills/replica/05.jpg?v=df899b3d",
+      "assets/stills/replica/06.jpg?v=d3ebe085",
+      "assets/stills/replica/07.jpg?v=4f3c7ce5",
+      "assets/stills/replica/08.jpg?v=c5472d75",
+      "assets/stills/replica/09.jpg?v=79d3fed8",
+      "assets/stills/replica/10.jpg?v=e9c63b48",
+      "assets/stills/replica/11.jpg?v=3339a1e4",
+      "assets/stills/replica/12.jpg?v=d3fe4d9e",
+      "assets/stills/replica/13.jpg?v=fa950a28",
+      "assets/stills/replica/14.jpg?v=80b14b00"
     ]
   },
   {
@@ -293,15 +296,15 @@ window.WORKS = [
     ],
     "slug": "hearing-loss",
     "year": "2025",
+    "cover": 2,
     "images": [
-      "assets/stills/hearing-loss/01.jpg",
-      "assets/stills/hearing-loss/02.jpg",
-      "assets/stills/hearing-loss/03.jpg",
-      "assets/stills/hearing-loss/04.jpg",
-      "assets/stills/hearing-loss/05.jpg",
-      "assets/stills/hearing-loss/06.jpg",
-      "assets/stills/hearing-loss/07.jpg",
-      "assets/stills/hearing-loss/08.jpg"
+      "assets/stills/hearing-loss/01.jpg?v=85b67863",
+      "assets/stills/hearing-loss/02.jpg?v=722ecc35",
+      "assets/stills/hearing-loss/03.jpg?v=4c0add61",
+      "assets/stills/hearing-loss/04.jpg?v=2e77741b",
+      "assets/stills/hearing-loss/05.jpg?v=b5f566fb",
+      "assets/stills/hearing-loss/06.jpg?v=3dfe02ac",
+      "assets/stills/hearing-loss/07.jpg?v=cee9cf29"
     ]
   },
   {
@@ -318,11 +321,11 @@ window.WORKS = [
     "slug": "html",
     "year": "2025",
     "images": [
-      "assets/stills/html/01.jpg",
-      "assets/stills/html/02.jpg",
-      "assets/stills/html/03.jpg",
-      "assets/stills/html/04.jpg",
-      "assets/stills/html/05.jpg"
+      "assets/stills/html/01.jpg?v=5191718d",
+      "assets/stills/html/02.jpg?v=53496435",
+      "assets/stills/html/03.jpg?v=8f4315c3",
+      "assets/stills/html/04.jpg?v=dc37c662",
+      "assets/stills/html/05.jpg?v=6d2a6bdb"
     ]
   }
 ];
